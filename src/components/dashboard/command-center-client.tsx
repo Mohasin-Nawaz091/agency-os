@@ -34,9 +34,9 @@ import type {
 
 const EXAMPLE_OBJECTIVES = [
   {
-    label: 'Digital Agency Launch (Demo)',
+    label: 'Pakistan Agency Launch (Acceptance Test)',
     prompt:
-      'I am launching a digital marketing agency in Pakistan targeting small businesses. Research the market, create our positioning, prepare a business strategy, and generate a seven-day LinkedIn launch campaign.',
+      'Help me launch a digital marketing agency in Pakistan targeting small businesses. Research the market, define our positioning, create our service packages and prepare a 7-day LinkedIn marketing campaign.',
   },
   {
     label: 'Product PRD & Sprint Plan',
