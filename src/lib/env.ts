@@ -1,23 +1,28 @@
 import type { AIProviderName } from '@/types/database';
 
-export function isSupabaseConfigured(): boolean {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  return Boolean(
-    url &&
-      anonKey &&
-      url.startsWith('http') &&
-      !url.includes('your-project-ref') &&
-      !anonKey.includes('your-supabase-anon')
-  );
+export function getPublicSupabaseConfig(): { url: string; anonKey: string } | null {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const anonKey = (
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY
+  )?.trim();
+
+  if (
+    !url ||
+    !anonKey ||
+    !url.startsWith('http') ||
+    url.includes('your-project-ref') ||
+    anonKey.includes('your-supabase-')
+  ) {
+    return null;
+  }
+
+  return { url, anonKey };
 }
 
-export function getPublicSupabaseConfig(): { url: string; anonKey: string } | null {
-  if (!isSupabaseConfigured()) return null;
-  return {
-    url: process.env.NEXT_PUBLIC_SUPABASE_URL!.trim(),
-    anonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!.trim(),
-  };
+export function isSupabaseConfigured(): boolean {
+  return Boolean(getPublicSupabaseConfig());
 }
 
 function isRealSecret(val: string | undefined, placeholderPrefix: string): boolean {

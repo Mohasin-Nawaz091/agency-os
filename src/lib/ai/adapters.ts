@@ -125,8 +125,8 @@ function classifyNetworkError(
 // ============================================================================
 export class GeminiAdapter implements AIProviderAdapter {
   public readonly name: AIProviderName = 'gemini';
-  private readonly defaultEconomical = 'gemini-2.5-flash';
-  private readonly defaultQuality = 'gemini-2.5-pro';
+  private readonly defaultEconomical = 'gemini-3.5-flash-lite';
+  private readonly defaultQuality = 'gemini-3.5-flash';
 
   private getApiKey(): string | null {
     const key = process.env.GEMINI_API_KEY?.trim();
@@ -166,73 +166,93 @@ export class GeminiAdapter implements AIProviderAdapter {
       });
     }
 
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-      params.model
-    )}:generateContent`;
+    const modelsToTry =
+      params.model === this.defaultEconomical
+        ? [params.model]
+        : [params.model, this.defaultEconomical];
 
-    try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': apiKey,
-        },
-        body: JSON.stringify({
-          systemInstruction: {
-            parts: [{ text: params.systemInstruction }],
+    let lastErr: unknown = null;
+    for (const candidateModel of modelsToTry) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+        candidateModel
+      )}:generateContent`;
+
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey,
           },
-          contents: [
-            {
-              role: 'user',
-              parts: [{ text: params.prompt }],
+          body: JSON.stringify({
+            systemInstruction: {
+              parts: [{ text: params.systemInstruction }],
             },
-          ],
-          generationConfig: {
-            maxOutputTokens: params.maxOutputTokens,
-            temperature: params.temperature,
-            ...(params.jsonMode ? { responseMimeType: 'application/json' } : {}),
-          },
-        }),
-        signal: AbortSignal.timeout(params.timeoutMs),
-      });
-
-      const bodyText = await response.text();
-      if (!response.ok) {
-        throw classifyHttpProviderError({
-          provider: 'gemini',
-          model: params.model,
-          status: response.status,
-          bodyText,
+            contents: [
+              {
+                role: 'user',
+                parts: [{ text: params.prompt }],
+              },
+            ],
+            generationConfig: {
+              maxOutputTokens: params.maxOutputTokens,
+              temperature: params.temperature,
+              ...(params.jsonMode ? { responseMimeType: 'application/json' } : {}),
+            },
+          }),
+          signal: AbortSignal.timeout(params.timeoutMs),
         });
+
+        const bodyText = await response.text();
+        if (!response.ok) {
+          const classified = classifyHttpProviderError({
+            provider: 'gemini',
+            model: candidateModel,
+            status: response.status,
+            bodyText,
+          });
+          if (classified.category === 'model_not_found' && candidateModel !== this.defaultEconomical) {
+            lastErr = classified;
+            continue;
+          }
+          throw classified;
+        }
+
+        const json = JSON.parse(bodyText);
+        const parts = json?.candidates?.[0]?.content?.parts;
+        const text = Array.isArray(parts)
+          ? parts.map((p: { text?: string }) => p.text ?? '').join('')
+          : '';
+
+        if (!text.trim()) {
+          throw new AIProviderError({
+            message: 'Gemini returned an empty candidate response.',
+            provider: 'gemini',
+            model: candidateModel,
+            category: 'provider_unavailable',
+            eligibleForFallback: true,
+            retryableSameProvider: false,
+          });
+        }
+
+        const usage = json?.usageMetadata;
+        return {
+          text,
+          promptTokens: usage?.promptTokenCount,
+          completionTokens: usage?.candidatesTokenCount,
+          totalTokens: usage?.totalTokenCount,
+        };
+      } catch (err) {
+        const aiErr = classifyNetworkError('gemini', candidateModel, err);
+        if (aiErr.category === 'model_not_found' && candidateModel !== this.defaultEconomical) {
+          lastErr = aiErr;
+          continue;
+        }
+        throw aiErr;
       }
-
-      const json = JSON.parse(bodyText);
-      const parts = json?.candidates?.[0]?.content?.parts;
-      const text = Array.isArray(parts)
-        ? parts.map((p: { text?: string }) => p.text ?? '').join('')
-        : '';
-
-      if (!text.trim()) {
-        throw new AIProviderError({
-          message: 'Gemini returned an empty candidate response.',
-          provider: 'gemini',
-          model: params.model,
-          category: 'provider_unavailable',
-          eligibleForFallback: true,
-          retryableSameProvider: false,
-        });
-      }
-
-      const usage = json?.usageMetadata;
-      return {
-        text,
-        promptTokens: usage?.promptTokenCount,
-        completionTokens: usage?.candidatesTokenCount,
-        totalTokens: usage?.totalTokenCount,
-      };
-    } catch (err) {
-      throw classifyNetworkError('gemini', params.model, err);
     }
+
+    throw classifyNetworkError('gemini', params.model, lastErr ?? new Error('Model unavailable'));
   }
 
   public async generateEmbedding(text: string, timeoutMs = 15000): Promise<number[]> {
@@ -249,7 +269,7 @@ export class GeminiAdapter implements AIProviderAdapter {
     }
 
     const endpoint =
-      'https://generativelanguage.googleapis.com/v1beta/models/text-embedding-004:embedContent';
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:embedContent';
 
     try {
       const response = await fetch(endpoint, {
@@ -259,7 +279,7 @@ export class GeminiAdapter implements AIProviderAdapter {
           'x-goog-api-key': apiKey,
         },
         body: JSON.stringify({
-          model: 'models/text-embedding-004',
+          model: 'models/gemini-embedding-001',
           content: { parts: [{ text: text.slice(0, 6000) }] },
           outputDimensionality: 768,
         }),
