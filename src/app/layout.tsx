@@ -23,7 +23,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full bg-canvas">
-      <body className="min-h-full bg-canvas text-ink">{children}</body>
+      <body className="min-h-full bg-canvas text-ink" suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   );
 }
