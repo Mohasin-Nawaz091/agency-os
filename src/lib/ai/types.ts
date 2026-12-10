@@ -71,7 +71,7 @@ export interface GenerateTextResult {
 }
 
 export interface GenerateStructuredParams<T> extends Omit<GenerateTextParams, 'jsonMode'> {
-  schema: z.ZodType<T>;
+  schema: z.ZodType<T, z.ZodTypeDef, unknown>;
   schemaDescription: string;
 }
 
