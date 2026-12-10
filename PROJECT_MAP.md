@@ -1,45 +1,43 @@
 # AGENCY OS — Project Map
 
-## Product Overview
-AGENCY OS is a persistent company knowledge base ("Company Brain") and coordinated multi-agent AI workforce web application built with Next.js (App Router), TypeScript, Tailwind CSS, and Supabase.
+## Routes (`src/app/`)
+- `/` — Minimalist landing overview & Command Center entry (`src/app/page.tsx`)
+- `/login` & `/signup` — Supabase Auth sign-in & workspace registration (`src/app/login/page.tsx`, `src/app/signup/page.tsx`)
+- `/auth/callback` — PKCE session callback (`src/app/auth/callback/route.ts`)
+- `/app` — Founder Command Center (`src/app/app/page.tsx`, `src/components/dashboard/command-center-client.tsx`)
+- `/app/workflows` & `/app/workflows/[id]` — Workflow history & live Realtime multi-agent execution monitor + Combined Executive Result + tabbed Deliverable reader (`src/components/workflows/workflow-detail-client.tsx`)
+- `/app/knowledge` — Company Brain: cached compact Company Profile editor, notes/decisions/URLs, Supabase Storage file upload, trust-tier verification (`src/components/knowledge/knowledge-library-client.tsx`)
+- `/app/deliverables` & `/app/deliverables/[id]` — Markdown viewer/editor, copy, `.md` export, and promote to Verified Company Fact (`src/components/deliverables/deliverable-editor-client.tsx`)
+- `/app/approvals` — Human-in-the-loop Approval Center for external drafts (`src/components/approvals/approvals-client.tsx`)
+- `/app/agents` — AI Workforce directory & role/provider/token budget editor (`src/components/agents/agents-client.tsx`)
+- `/app/projects` — Project scoping (`src/components/projects/projects-client.tsx`)
+- `/app/settings` — Multi-org creator, RLS status, live AI provider health probe & failover test (`src/components/settings/settings-client.tsx`)
 
-## Planned & Active Architecture
+## API Endpoints (`src/app/api/`)
+- `POST /api/auth/signout` — Sign out active session
+- `GET/POST /api/organizations` & `POST /api/organizations/switch` — Workspace bootstrap & active org cookie switcher
+- `PUT /api/company-profile` — Upsert company profile + deterministic cached `compact_summary`
+- `GET/POST /api/workflows` — Idempotent workflow persistence + CEO Coordinator planning
+- `GET /api/workflows/[id]` — Full workflow state snapshot
+- `POST /api/workflows/[id]/execute` — Wave-parallel topological task execution + Company Brain memory save + Combined Master Executive Brief synthesis
+- `POST /api/workflows/[id]/tasks/[taskId]/retry` — Single failed task retry (preserves completed tasks)
+- `POST /api/workflows/[id]/cancel` — Cancel pending tasks while preserving completed outputs
+- `GET/POST /api/knowledge`, `POST /api/knowledge/upload`, `PATCH/DELETE /api/knowledge/[id]` — Company Brain CRUD, SSRF-safe public URL ingestion, Storage upload, SHA-256 deduplication & chunking
+- `PATCH /api/deliverables/[id]` — Edit deliverable Markdown & approval status
+- `PATCH /api/approvals/[id]` — Approve/reject queued external drafts with reviewer audit metadata
+- `PATCH /api/agents/[id]` — Configure workspace agent instructions, provider, and token cap
+- `POST/PATCH /api/projects` — Create and manage project contexts
+- `GET/POST /api/health/providers` — Server-only provider diagnostics & simulated quota failover verification
 
-### Routes (`src/app/`)
-- `/` — Entry route (redirects authenticated users to `/app`, or presents minimalist product overview & sign-in CTA)
-- `/login` — Email/password sign-in page
-- `/signup` — Account & initial workspace registration page
-- `/auth/callback` — Supabase Auth PKCE callback route
-- `/app` — Founder Command Center (objective composer, provider health, interrupted workflows, recent deliverables, approvals, realtime activity feed)
-- `/app/agents` — AI Workforce directory & configuration (Coordinator, Research, Product, Marketing)
-- `/app/workflows` — Paginated workflow execution history
-- `/app/workflows/[id]` — Live workflow execution DAG, task status cards, token usage, retry/resume actions
-- `/app/knowledge` — Company Brain (Company Profile, Notes/Decisions/URLs, Storage file upload, source status badges, selective search)
-- `/app/projects` — Project context management
-- `/app/deliverables` — Structured deliverables workspace
-- `/app/deliverables/[id]` — Markdown viewer/editor, copy, export, promote decision to Company Brain
-- `/app/approvals` — Human-in-the-loop approval center for proposed external actions & drafts
-- `/app/settings` — Organization switcher/creator, members, user profile, AI provider health & failover diagnostics
+## Core Server Modules (`src/lib/`)
+- `src/lib/ai/` — `types.ts`, `adapters.ts` (Gemini, OpenAI, Anthropic), `failover.ts`
+- `src/lib/agents/` — `schemas.ts`, `coordinator.ts` (CEO/Chief of Staff), `research.ts`, `product.ts`, `marketing.ts`
+- `src/lib/workflows/engine.ts` — Durable workflow planner, topological wave runner, memory persistence, combined synthesis
+- `src/lib/knowledge/` — `chunker.ts` (SHA-256 + paragraph-aware chunking), `retriever.ts` (hybrid lexical + trust-tier + `pgvector` retrieval)
+- `src/lib/supabase/` — `client.ts`, `server.ts`, `middleware.ts`
+- `src/lib/workspace.ts` — Server workspace & membership resolver
 
-### API Routes (`src/app/api/`)
-- `/api/health/providers` — Server-only provider configuration & live connectivity check
-- `/api/workflows` — List & create persisted workflows with idempotency keys
-- `/api/workflows/[id]/execute` — Execute/resume pending or failed workflow tasks
-- `/api/workflows/[id]/tasks/[taskId]/retry` — Retry single failed task without rerunning completed tasks
-- `/api/workflows/[id]/cancel` — Cancel active workflow
-- `/api/knowledge` — Create/search Company Brain knowledge items & selective chunk retrieval
-- `/api/knowledge/upload` — Validated file upload to Supabase Storage + text extraction + SHA-256 content hashing + chunking/embedding
-- `/api/knowledge/[id]` — Update status (`approved_fact`, `imported_source`, `ai_suggestion`, `archived`), edit, or delete
-- `/api/approvals/[id]` — Approve, edit, or reject queued action drafts
-
-### Core Server Modules (`src/lib/`)
-- `src/lib/supabase/` — Browser client, Server Component client, Middleware session handler, optional Admin client
-- `src/lib/ai/` — Vendor-agnostic AI Provider interface (`generateText`, `generateStructuredOutput`, `generateEmbedding`, `getProviderHealth`), Gemini adapter, OpenAI adapter, Anthropic optional adapter, error classifier, and automatic provider failover runner
-- `src/lib/agents/` — Coordinator / Chief of Staff, Research Agent, Product Agent, Marketing Agent prompts, Zod input/output schemas, and bounded token budgets
-- `src/lib/workflows/` — Persisted workflow planner, topological dependency executor, parallel wave runner, task retry/resume manager
-- `src/lib/knowledge/` — Text chunker, SHA-256 content hasher, hybrid keyword + pgvector selective context retriever
-
-### Database & Supabase (`supabase/`)
-- `supabase/migrations/0001_initial_schema.sql` — Extensions (`uuid-ossp`, `pgcrypto`, `vector`), core tables, foreign keys, triggers, indexes, hybrid retrieval RPC (`match_knowledge_chunks`)
-- `supabase/migrations/0002_rls_and_storage.sql` — Organization membership helper functions, Row Level Security policies across all tables, Storage bucket & policies, Realtime publication
-- `supabase/functions/health-digest/index.ts` — Lightweight Supabase Edge Function for workspace digest
+## Supabase Database & Edge (`supabase/`)
+- `supabase/migrations/0001_initial_schema.sql` — 15 tables, triggers, indexes, `pgvector(768)` HNSW, `match_knowledge_chunks` RPC
+- `supabase/migrations/0002_rls_and_storage.sql` — `is_org_member`, `has_org_admin_role`, `create_organization_workspace` RPC, full RLS policies, `company-files` Storage policies, Realtime publication
+- `supabase/functions/health-digest/index.ts` — Lightweight RLS-enforced workspace digest Edge Function

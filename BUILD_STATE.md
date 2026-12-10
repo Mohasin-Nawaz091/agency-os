@@ -4,56 +4,36 @@
 - **Phase 0 — Inspect and Protect**: Completed
 - **Phase 1 — App Foundation and UI**: Completed
 - **Phase 2 — Supabase Foundation**: Completed
-- **Active Next Phase**: Phase 3 — AI Provider Abstraction, Automatic Failover & Multi-Agent Orchestration
+- **Phase 3 — AI Provider & Multi-Agent Orchestration**: Completed
+- **Phase 4 — Company Brain & Deliverables**: Completed
+- **Phase 5 — Reliability, Realtime & Responsiveness**: Completed
+- **Phase 6 — Verification & Deployment Readiness**: In Verification
 
-## Completed Tasks
-- [x] Phase 0: Inspected repository, git status, remote, runtime, and PRD specification.
-- [x] Phase 1: Initialized Next.js 15, TypeScript (`strict`), Tailwind CSS minimalist light design tokens, reusable UI primitives (`StatusBadge`, `ToastProvider`, `ConfirmDialog`, `MarkdownView`, `EmptyState`), responsive `AppShell` (desktop sidebar, tablet collapse, mobile drawer), and Founder Command Center client layout.
-- [x] Phase 2: Created PostgreSQL migrations (`0001_initial_schema.sql`, `0002_rls_and_storage.sql`) with 15 tables, indexes, pgvector 768-dim HNSW index, full-text GIN index, `match_knowledge_chunks` RPC, `create_organization_workspace` atomic bootstrap RPC, strict organization RLS policies, `company-files` Storage bucket RLS, Realtime publication, and `health-digest` Edge Function.
-- [x] Phase 2: Implemented `@supabase/ssr` browser/server/middleware clients, `/login`, `/signup`, `/auth/callback`, `/api/auth/signout`, workspace switcher (`/api/organizations`, `/api/organizations/switch`), and Company Profile editor with deterministic cached `compact_summary`.
+## Completed Core Features
+- [x] **CEO / Chief of Staff Coordinator Agent** (`src/lib/agents/coordinator.ts`): Breaks founder business objectives into dependency-ordered specialist tasks, retrieves saved Company Memory, and synthesizes a Combined Master Executive Brief.
+- [x] **Research Specialist Agent** (`src/lib/agents/research.ts`): Market, customer, and competitor reports grounded in Company Brain citations with explicit `Assumptions & Unknowns`.
+- [x] **Product & Strategy Agent** (`src/lib/agents/product.ts`): Business strategy, service packaging, project briefs, PRDs, SRS, user stories, acceptance criteria, and dev tasks.
+- [x] **Marketing & Growth Agent** (`src/lib/agents/marketing.ts`): Positioning, messaging pillars, content calendars, and 7-day social campaign drafts queued for Founder Approval.
+- [x] **AI Provider Abstraction & Automatic Failover** (`src/lib/ai/`): Server-only Gemini (`gemini-2.5-flash` / `gemini-2.5-pro`), OpenAI (`gpt-4o-mini` / `gpt-4o`), and Anthropic adapters; HTTP error classification; automatic failover on `429` quota/rate-limit and `5xx` errors; non-fallback on `400` malformed input; one-shot Zod schema repair; API secret redaction.
+- [x] **Persisted Workflow Execution & Single-Task Retry** (`src/lib/workflows/engine.ts`, `/api/workflows/*`, `/app/workflows/[id]`): Idempotent creation before LLM calls, topological wave-parallel execution, immediate deliverable & memory persistence, single failed task retry preserving completed tasks, and live Supabase Realtime updates.
+- [x] **Persistent Company Brain** (`/app/knowledge`, `/api/knowledge/*`): Cached compact Company Profile summary, notes/decisions/SSRF-safe public URL ingestion, Supabase Storage `company-files` upload, SHA-256 deduplication, paragraph-aware chunking, hybrid lexical + trust-tier + `pgvector` selective retrieval.
+- [x] **Deliverables Workspace & Approval Center** (`/app/deliverables/*`, `/app/approvals`): Live Markdown editor/viewer, clipboard copy, `.md` export, promote decision to Verified Company Fact, and human-in-the-loop draft approval/rejection with audit metadata.
+- [x] **Agents, Projects & Settings Diagnostics** (`/app/agents`, `/app/projects`, `/app/settings`): Edit agent instructions/providers/token budgets, manage project scopes, create/switch multi-tenant organizations, probe live provider connectivity, and run simulated failover diagnostics.
 
-## Files Changed (Phase 2)
+## Database Migrations
 - `supabase/migrations/0001_initial_schema.sql`
 - `supabase/migrations/0002_rls_and_storage.sql`
-- `supabase/functions/health-digest/index.ts`
-- `src/lib/supabase/client.ts`
-- `src/lib/supabase/server.ts`
-- `src/lib/supabase/middleware.ts`
-- `src/middleware.ts`
-- `src/app/login/page.tsx`
-- `src/app/signup/page.tsx`
-- `src/app/auth/callback/route.ts`
-- `src/app/api/auth/signout/route.ts`
-- `src/lib/workspace.ts`
-- `src/app/api/organizations/route.ts`
-- `src/app/api/organizations/switch/route.ts`
-- `src/components/workspace/workspace-onboarding.tsx`
-- `src/app/app/layout.tsx`
-- `src/app/app/page.tsx`
-- `src/lib/company-profile.ts`
-- `src/app/api/company-profile/route.ts`
-- `src/components/knowledge/company-profile-editor.tsx`
 
-## Database Migrations Created
-- `supabase/migrations/0001_initial_schema.sql` (apply in Supabase SQL Editor or `supabase db push`)
-- `supabase/migrations/0002_rls_and_storage.sql` (apply in Supabase SQL Editor or `supabase db push`)
-
-## Tests / Build Checks Run
-- `npm run typecheck` (`tsc --noEmit`): Passed (exit code 0)
-
-## Known Issues / Missing Credentials
-- Live Supabase URL/Anon key and AI provider keys (`GEMINI_API_KEY` / `OPENAI_API_KEY`) must be set in `.env.local` / Vercel project settings to connect to a live Supabase database and run live model calls.
-
-## Required Environment Variables (Names Only)
+## Required Environment Variables (Names Only — Never Values)
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 - `SUPABASE_SERVICE_ROLE_KEY` (optional, server-only)
 - `GEMINI_API_KEY`
-- `OPENAI_API_KEY`
-- `ANTHROPIC_API_KEY` (optional)
-- `AI_PRIMARY_PROVIDER` (optional)
+- `OPENAI_API_KEY` (optional secondary failover provider)
+- `ANTHROPIC_API_KEY` (optional tertiary failover provider)
+- `AI_PRIMARY_PROVIDER` (optional, defaults to `gemini`)
 - `AI_FALLBACK_ORDER` (optional)
 - `NEXT_PUBLIC_APP_URL` (optional)
 
 ## Next Exact Action
-- Implement Phase 3: AI provider abstraction (`generateText`, `generateStructuredOutput`, `generateEmbedding`, `getProviderHealth`), Gemini & OpenAI (& optional Anthropic) server-only adapters, error classification & automatic provider failover, Coordinator + Research + Product + Marketing agent specifications, and persisted workflow/task orchestration engine.
+- Run production build (`npm run build`), verify test suite, commit all remaining milestones cleanly, and push to `origin/main`.

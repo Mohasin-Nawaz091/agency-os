@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "functions": {
+    "src/app/api/workflows/[id]/execute/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/workflows/[id]/tasks/[taskId]/retry/route.ts": {
+      "maxDuration": 60
+    }
+  }
+}
