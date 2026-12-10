@@ -346,7 +346,7 @@ export async function executeWorkflowTasks(params: {
     .eq('workflow_id', workflowId)
     .order('created_at', { ascending: true });
 
-  let tasks = ((initialTasksData as WorkflowTask[] | null) ?? []);
+  const tasks = ((initialTasksData as WorkflowTask[] | null) ?? []);
 
   // If workflow failed during initial Coordinator planning (0 tasks exist), re-run planning now!
   if (tasks.length === 0) {

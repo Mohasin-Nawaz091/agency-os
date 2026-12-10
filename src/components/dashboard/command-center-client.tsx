@@ -7,7 +7,6 @@ import {
   AlertTriangle,
   ArrowRight,
   Brain,
-  CheckCircle2,
   CheckSquare,
   Clock,
   FileText,
