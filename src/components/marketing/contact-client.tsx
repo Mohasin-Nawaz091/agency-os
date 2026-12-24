@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
+import { HeroWaveCanvas } from './three-scenes';
 import { InteractiveVisionShowcase, type DialStoryChapter } from './motion-engine';
 import { BoxedWord, CornerTag } from './primitives';
 
@@ -97,18 +98,28 @@ export function ContactClient() {
   }
 
   return (
-    <div className="pt-28 pb-16 bg-[radial-gradient(ellipse_52%_75%_at_30%_45%,rgba(64,38,236,0.22),transparent_70%),radial-gradient(circle_at_80%_12%,rgba(64,38,236,0.14),transparent_40%),#000]">
-      {/* Top Heading */}
-      <div className="max-w-3xl mx-auto px-5 pt-6 pb-4 text-center flex flex-col items-center gap-4">
-        <CornerTag>Contact &amp; Walkthroughs</CornerTag>
-        <h1 className="text-4xl sm:text-5xl font-medium tracking-[-0.03em] leading-[1.12] text-white">
-          Bring Calm, Coordinated Work To <BoxedWord>Your Team</BoxedWord>
-        </h1>
-        <p className="text-sm sm:text-base text-white/70 max-w-xl leading-relaxed">
-          Spin the dial to explore how different teams run on AGENCY OS—or leave your details and
-          we&apos;ll help shape your workspace.
-        </p>
-      </div>
+    <div className="pb-16 bg-[radial-gradient(ellipse_52%_75%_at_30%_45%,rgba(64,38,236,0.22),transparent_70%),radial-gradient(circle_at_80%_12%,rgba(64,38,236,0.14),transparent_40%),#000]">
+      {/* 3D Top Hero */}
+      <section className="ax-3d-section min-h-[500px] pt-36 pb-14 px-5 flex items-center justify-center text-center">
+        <div className="absolute inset-0 ax-inner-aura z-0" aria-hidden="true" />
+        <HeroWaveCanvas variant="contact" />
+        <div className="absolute inset-0 ax-hero-lines opacity-70 z-[1]" aria-hidden="true" />
+        <div
+          className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-black z-[2] pointer-events-none"
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center gap-4">
+          <CornerTag>Contact &amp; Walkthroughs</CornerTag>
+          <h1 className="text-4xl sm:text-6xl font-medium tracking-[-0.03em] leading-[1.12] text-white">
+            Bring Calm, Coordinated Work To <BoxedWord>Your Team</BoxedWord>
+          </h1>
+          <p className="text-sm sm:text-base text-white/75 max-w-xl leading-relaxed">
+            Spin the dial below to explore how different teams run on AGENCY OS—or leave your
+            details and we&apos;ll help shape your workspace.
+          </p>
+        </div>
+      </section>
 
       {/* Exact AXROK 3-Column Waitlist/Contact Layout: 3D Morphing Particles + Curved SVG Dial + Form Card! */}
       <InteractiveVisionShowcase

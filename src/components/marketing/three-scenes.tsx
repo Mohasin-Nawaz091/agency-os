@@ -17,8 +17,7 @@ export type PosterTone = 'violet' | 'dark' | 'light';
 
 function isMotionPaused(): boolean {
   if (typeof window === 'undefined') return true;
-  if (document.documentElement.dataset.motion === 'paused') return true;
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return document.documentElement.dataset.motion === 'paused';
 }
 
 /**
@@ -394,16 +393,19 @@ function useThreeCanvas(
       renderer.render(ctx.scene, ctx.camera);
     };
 
-    const resizeObs = new ResizeObserver(() => {
-      const w = el.clientWidth;
-      const h = el.clientHeight;
+    const syncSize = () => {
+      const w = el.clientWidth || window.innerWidth;
+      const h = el.clientHeight || 640;
       if (w > 0 && h > 0) {
         renderer.setSize(w, h);
         ctx.camera.aspect = w / h;
         ctx.camera.updateProjectionMatrix();
         renderOnce();
       }
-    });
+    };
+
+    syncSize();
+    const resizeObs = new ResizeObserver(syncSize);
     resizeObs.observe(el);
 
     const interObs = new IntersectionObserver(

@@ -642,11 +642,10 @@ html[data-motion='paused'] *::after {
   transition-duration: 0.01ms !important;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ax-marquee-track {
-    animation: none;
-  }
-  .ax-roll > span {
-    transition: none;
-  }
+/* Motion pause controlled explicitly via footer "Pause motion" toggle */
+html[data-motion='paused'] .ax-marquee-track {
+  animation: none;
+}
+html[data-motion='paused'] .ax-roll > span {
+  transition: none;
 }

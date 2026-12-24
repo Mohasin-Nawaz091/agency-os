@@ -232,24 +232,24 @@ export default function HomePage() {
       {/* =====================================================================
           1. HERO SECTION (3D WebGL Wave Field + Wireframe Polyhedra + Split Reveal)
           ===================================================================== */}
-      <section className="ax-hero-section relative min-h-[840px] pt-32 pb-32 sm:pt-40 sm:pb-40 flex items-center justify-center text-center overflow-hidden isolation-auto">
-        <HeroWaveCanvas />
-        <div className="absolute inset-0 ax-hero-aura -z-10" aria-hidden="true" />
-        <div className="absolute inset-0 ax-hero-lines opacity-85 -z-10" aria-hidden="true" />
+      <section className="ax-hero-section ax-3d-section min-h-[840px] pt-32 pb-32 sm:pt-40 sm:pb-40 flex items-center justify-center text-center">
+        <div className="absolute inset-0 ax-hero-aura z-0" aria-hidden="true" />
+        <HeroWaveCanvas variant="home" />
+        <div className="absolute inset-0 ax-hero-lines opacity-85 z-[1]" aria-hidden="true" />
         <div
-          className="hidden md:block absolute left-[2%] top-[42%] w-[11%] h-[30%] ax-hero-dots -z-10"
+          className="hidden md:block absolute left-[2%] top-[42%] w-[11%] h-[30%] ax-hero-dots z-[1]"
           aria-hidden="true"
         />
         <div
-          className="hidden md:block absolute right-[2%] top-[42%] w-[11%] h-[30%] ax-hero-dots -z-10"
+          className="hidden md:block absolute right-[2%] top-[42%] w-[11%] h-[30%] ax-hero-dots z-[1]"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-black -z-10"
+          className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-b from-transparent to-black z-[2] pointer-events-none"
           aria-hidden="true"
         />
 
-        <div className="ax-hero-copy max-w-[1120px] mx-auto px-5 flex flex-col items-center will-change-transform">
+        <div className="ax-hero-copy relative z-10 max-w-[1120px] mx-auto px-5 flex flex-col items-center will-change-transform">
           <p className="ax-hero-enter-1 text-xs sm:text-base font-semibold uppercase tracking-[0.14em] text-[#7a66ff] flex flex-wrap items-center justify-center gap-3">
             <span>Think.</span>
             <span>Coordinate.</span>
@@ -679,11 +679,11 @@ export default function HomePage() {
       {/* =====================================================================
           9. 3D FLYING-CARD TUNNEL CLOSING SECTION (Exact AXROK .closing!)
           ===================================================================== */}
-      <section className="relative min-h-[680px] py-28 px-5 grid place-items-center text-center overflow-hidden isolation-auto">
+      <section className="ax-3d-section min-h-[680px] py-28 px-5 grid place-items-center text-center">
         <ClosingTunnelCanvas />
-        <div className="absolute inset-0 ax-closing-vignette -z-10" aria-hidden="true" />
+        <div className="absolute inset-0 ax-closing-vignette" aria-hidden="true" />
 
-        <div className="max-w-4xl mx-auto flex flex-col items-center gap-9">
+        <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center gap-9">
           <h2
             data-reveal="true"
             className="text-3xl sm:text-5xl lg:text-[3.65rem] font-medium tracking-[-0.025em] leading-[1.2] text-white"

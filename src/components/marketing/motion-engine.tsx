@@ -13,8 +13,7 @@ import { RoundArrow } from './primitives';
 
 function motionDisabled(): boolean {
   if (typeof window === 'undefined') return true;
-  if (document.documentElement.dataset.motion === 'paused') return true;
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return document.documentElement.dataset.motion === 'paused';
 }
 
 // ============================================================================

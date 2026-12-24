@@ -1,13 +1,16 @@
 import React from 'react';
 import Link from 'next/link';
 import { MarketingShell } from '@/components/marketing/marketing-shell';
+import { HeroWaveCanvas } from '@/components/marketing/three-scenes';
 import { BoxedWord, CornerTag, RingButton } from '@/components/marketing/primitives';
 
 export default function NotFoundPage() {
   return (
     <MarketingShell>
-      <section className="pt-44 pb-28 px-5 text-center ax-inner-aura">
-        <div className="max-w-2xl mx-auto flex flex-col items-center gap-5">
+      <section className="ax-3d-section min-h-[640px] pt-40 pb-28 px-5 flex items-center justify-center text-center">
+        <div className="absolute inset-0 ax-inner-aura z-0" aria-hidden="true" />
+        <HeroWaveCanvas variant="home" />
+        <div className="relative z-10 max-w-2xl mx-auto flex flex-col items-center gap-5">
           <CornerTag>404 · Not Found</CornerTag>
           <h1 className="text-4xl sm:text-6xl font-medium tracking-[-0.03em] text-white">
             Page <BoxedWord>Not Found</BoxedWord>

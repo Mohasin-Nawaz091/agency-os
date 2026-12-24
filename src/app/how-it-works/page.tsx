@@ -124,15 +124,16 @@ export default function HowItWorksPage() {
   return (
     <MarketingShell>
       {/* 3D Inner Hero */}
-      <section className="relative min-h-[640px] pt-36 pb-24 px-5 flex items-center justify-center text-center overflow-hidden isolation-auto">
-        <HeroWaveCanvas />
-        <div className="absolute inset-0 ax-inner-aura -z-10" aria-hidden="true" />
+      <section className="ax-3d-section min-h-[660px] pt-36 pb-24 px-5 flex items-center justify-center text-center">
+        <div className="absolute inset-0 ax-inner-aura z-0" aria-hidden="true" />
+        <HeroWaveCanvas variant="workflow" />
+        <div className="absolute inset-0 ax-hero-lines opacity-70 z-[1]" aria-hidden="true" />
         <div
-          className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-b from-transparent to-black -z-10"
+          className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-b from-transparent to-black z-[2] pointer-events-none"
           aria-hidden="true"
         />
 
-        <div className="max-w-4xl mx-auto flex flex-col items-center gap-5">
+        <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center gap-5">
           <div data-reveal="true">
             <CornerTag>The Workflow</CornerTag>
           </div>
@@ -256,10 +257,10 @@ export default function HowItWorksPage() {
       </section>
 
       {/* 3D Closing Tunnel CTA */}
-      <section className="relative min-h-[540px] py-24 px-5 grid place-items-center text-center overflow-hidden isolation-auto">
+      <section className="ax-3d-section min-h-[560px] py-24 px-5 grid place-items-center text-center">
         <ClosingTunnelCanvas />
-        <div className="absolute inset-0 ax-closing-vignette -z-10" aria-hidden="true" />
-        <div className="max-w-3xl mx-auto flex flex-col items-center gap-7">
+        <div className="absolute inset-0 ax-closing-vignette" aria-hidden="true" />
+        <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center gap-7">
           <h2
             data-reveal="true"
             className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] leading-[1.18] text-white"
