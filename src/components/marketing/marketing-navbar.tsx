@@ -18,10 +18,21 @@ const NAV_LINKS = [
 export function MarketingNavbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [hiddenOnScroll, setHiddenOnScroll] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      if (y > 260 && y > lastY + 6) {
+        setHiddenOnScroll(true);
+      } else if (y < lastY - 6 || y <= 240) {
+        setHiddenOnScroll(false);
+      }
+      lastY = y;
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -35,6 +46,7 @@ export function MarketingNavbar() {
     <header
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-all duration-300',
+        hiddenOnScroll && !menuOpen ? '-translate-y-full' : 'translate-y-0',
         scrolled || menuOpen
           ? 'bg-black/85 backdrop-blur-md border-b border-[#c9c6ff]/15'
           : 'bg-transparent'

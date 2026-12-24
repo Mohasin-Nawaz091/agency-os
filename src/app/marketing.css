@@ -151,6 +151,8 @@ button:focus-visible .ax-roll > span {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.04));
   padding: 1px;
   display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 .ax-btn {
@@ -297,6 +299,24 @@ button:focus-visible .ax-roll > span {
   transition: border-color 0.3s ease, transform 0.3s ease;
 }
 
+.ax-cell::after {
+  content: '';
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, -40%),
+    rgba(122, 102, 255, 0.25),
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  position: absolute;
+  inset: 0;
+}
+
+.ax-cell:hover::after {
+  opacity: 1;
+}
+
 .ax-cell:hover {
   border-color: rgba(122, 102, 255, 0.52);
 }
@@ -437,23 +457,176 @@ button:focus-visible .ax-roll > span {
   color: #8b8aa3;
 }
 
-/* Giant Footer Gradient Wordmark */
+/* Giant Footer Interactive Spotlight Wordmark */
 .ax-footer-wordmark {
   font-family: var(--ax-font-display);
   font-weight: 700;
   letter-spacing: -0.05em;
   line-height: 0.86;
   background: radial-gradient(
-    circle at 32% 45%,
+    circle 30vw at var(--gx, 28%) var(--gy, 55%),
     #ffffff 0%,
-    var(--ax-lavender) 28%,
-    var(--ax-violet-hi) 58%,
-    rgba(64, 38, 236, 0.22) 100%
+    var(--ax-lavender) 26%,
+    var(--ax-violet) 52%,
+    rgba(201, 198, 255, 0.1) 100%
   );
   color: transparent;
   -webkit-background-clip: text;
   background-clip: text;
   user-select: none;
+}
+
+/* 3D Canvas Containers */
+.ax-hero-canvas,
+.ax-closing-canvas,
+.ax-showreel {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ax-hero-canvas {
+  z-index: -2;
+}
+
+.ax-closing-canvas {
+  z-index: -2;
+}
+
+.ax-closing-vignette {
+  background:
+    radial-gradient(ellipse 42% 38% at 50% 50%, rgba(0, 0, 0, 0.86), transparent),
+    linear-gradient(#000, transparent 18%, transparent 82%, #000);
+}
+
+.ax-hero-canvas canvas,
+.ax-closing-canvas canvas,
+.ax-showreel canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Split-Text Word Mask & Scroll Reveal Choreography */
+.ax-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.ax-word {
+  display: inline-block;
+  transform: translate3d(0, 112%, 0);
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+[data-split='true'].is-inview .ax-word {
+  transform: translate3d(0, 0, 0);
+}
+
+[data-reveal='true'] {
+  opacity: 0;
+  transform: translate3d(0, 42px, 0);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal='true'].is-inview {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Hero Entrance Keyframes */
+@keyframes axFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes axBoxExpand {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.ax-hero-enter-1 {
+  animation: axFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+.ax-hero-enter-2 {
+  animation: axFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+}
+.ax-hero-box-enter {
+  transform-origin: left center;
+  animation: axBoxExpand 0.75s cubic-bezier(0.65, 0, 0.35, 1) 0.38s both;
+}
+.ax-hero-enter-3 {
+  animation: axFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.48s both;
+}
+.ax-hero-enter-4 {
+  animation: axFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
+}
+
+/* Horizontal Impact Rail & Hover Reveal */
+.ax-impact-rail {
+  scrollbar-width: none;
+}
+.ax-impact-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.ax-impact-tag {
+  opacity: 0;
+  transform: translateY(-14px);
+  transition: opacity 0.38s ease, transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ax-impact-info {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.38s ease, transform 0.48s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.group:hover .ax-impact-tag,
+.group:focus-visible .ax-impact-tag,
+.group:hover .ax-impact-info,
+.group:focus-visible .ax-impact-info {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (hover: none) {
+  .ax-impact-tag,
+  .ax-impact-info {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ax-fade-sides {
+  -webkit-mask: linear-gradient(90deg, transparent, #000 16% 84%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 16% 84%, transparent);
+}
+
+html[data-motion='paused'] *,
+html[data-motion='paused'] *::before,
+html[data-motion='paused'] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

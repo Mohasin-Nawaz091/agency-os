@@ -1,12 +1,70 @@
-import React from 'react';
+'use client';
+
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
 export function MarketingFooter() {
+  const footerRef = useRef<HTMLElement>(null);
+  const wordRef = useRef<HTMLDivElement>(null);
+  const [motionPaused, setMotionPaused] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.dataset.motion = motionPaused ? 'paused' : 'playing';
+  }, [motionPaused]);
+
+  useEffect(() => {
+    const footer = footerRef.current;
+    const word = wordRef.current;
+    if (!footer || !word) return;
+
+    let autoPhase = 0;
+    let userHovering = false;
+    let rafId = 0;
+
+    const animateSpotlight = () => {
+      if (!userHovering && document.documentElement.dataset.motion !== 'paused') {
+        autoPhase += 0.012;
+        const gx = 50 + Math.sin(autoPhase) * 28;
+        word.style.setProperty('--gx', `${gx.toFixed(1)}%`);
+        word.style.setProperty('--gy', '55%');
+      }
+      rafId = requestAnimationFrame(animateSpotlight);
+    };
+    rafId = requestAnimationFrame(animateSpotlight);
+
+    const onPointerMove = (e: PointerEvent) => {
+      const rect = word.getBoundingClientRect();
+      userHovering = true;
+      const gx = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 100;
+      const gy = ((e.clientY - rect.top) / Math.max(rect.height, 1)) * 100;
+      word.style.setProperty('--gx', `${gx.toFixed(1)}%`);
+      word.style.setProperty('--gy', `${gy.toFixed(1)}%`);
+    };
+
+    const onPointerLeave = () => {
+      userHovering = false;
+    };
+
+    footer.addEventListener('pointermove', onPointerMove, { passive: true });
+    footer.addEventListener('pointerleave', onPointerLeave);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      footer.removeEventListener('pointermove', onPointerMove);
+      footer.removeEventListener('pointerleave', onPointerLeave);
+    };
+  }, []);
+
   return (
-    <footer className="border-t border-[#c9c6ff]/15 bg-black pt-12 pb-14 px-5 sm:px-10 overflow-hidden">
+    <footer
+      ref={footerRef}
+      className="border-t border-[#c9c6ff]/15 bg-black pt-12 pb-14 px-5 sm:px-10 overflow-hidden"
+    >
       <div className="max-w-[1360px] mx-auto">
-        {/* Giant AXROK-style Gradient Display Wordmark */}
+        {/* Giant Interactive Spotlight Display Wordmark */}
         <div
+          ref={wordRef}
+          data-reveal="true"
           aria-hidden="true"
           className="ax-footer-wordmark text-center text-[15vw] sm:text-[13.5vw] lg:text-[11.8rem] tracking-[-0.055em] py-2"
         >
@@ -25,18 +83,24 @@ export function MarketingFooter() {
               </span>
             </Link>
             <p className="text-sm text-white/65 max-w-sm leading-relaxed">
-              One workspace. One shared Company Brain. A coordinated AI workforce of CEO, Research,
-              Product, and Marketing specialists—with the founder in control.
+              One calm workspace. One compounding Company Brain. A coordinated AI workforce of
+              Chief of Staff, Research, Product, and Marketing specialists—with the founder in
+              command.
             </p>
-            <p className="text-xs text-[#c9c6ff]/70">
-              Human-in-the-loop by design · Strict Supabase RLS tenant isolation
-            </p>
+            <button
+              type="button"
+              aria-pressed={motionPaused}
+              onClick={() => setMotionPaused((p) => !p)}
+              className="text-xs text-[#c9c6ff] underline underline-offset-4 hover:text-white transition-colors"
+            >
+              {motionPaused ? 'Play motion' : 'Pause motion'}
+            </button>
           </div>
 
           {/* Platform Navigation */}
           <nav aria-label="Platform links" className="flex flex-col gap-2.5">
             <h2 className="text-xs font-bold uppercase tracking-wider text-white mb-1">
-              Platform
+              Explore
             </h2>
             <Link
               href="/how-it-works"
@@ -45,22 +109,22 @@ export function MarketingFooter() {
               How It Works
             </Link>
             <Link
+              href="/about"
+              className="text-sm text-white/65 hover:text-white hover:translate-x-1 transition-all"
+            >
+              Our Vision
+            </Link>
+            <Link
               href="/pricing"
               className="text-sm text-white/65 hover:text-white hover:translate-x-1 transition-all"
             >
               Pricing &amp; Plans
             </Link>
             <Link
-              href="/about"
-              className="text-sm text-white/65 hover:text-white hover:translate-x-1 transition-all"
-            >
-              About AGENCY OS
-            </Link>
-            <Link
               href="/contact"
               className="text-sm text-white/65 hover:text-white hover:translate-x-1 transition-all"
             >
-              Contact &amp; Demo
+              Contact Us
             </Link>
           </nav>
 
@@ -85,24 +149,24 @@ export function MarketingFooter() {
               href="/app/workflows"
               className="text-sm text-white/65 hover:text-white hover:translate-x-1 transition-all"
             >
-              Workflow Engine
+              Live Workflows
             </Link>
             <Link
               href="/app/deliverables"
               className="text-sm text-white/65 hover:text-white hover:translate-x-1 transition-all"
             >
-              Deliverables &amp; Approvals
+              Deliverables &amp; Sign-Off
             </Link>
           </nav>
 
           {/* Get Started */}
           <div className="space-y-3">
             <h2 className="text-xs font-bold uppercase tracking-wider text-white mb-1">
-              Get Started
+              Start Building
             </h2>
             <p className="text-sm text-white/65 leading-relaxed">
-              Launch your isolated agency workspace in under 60 seconds with Gemini &amp; OpenAI
-              provider failover.
+              Give your agency or startup one shared memory and four coordinated AI specialists in
+              under a minute.
             </p>
             <div className="pt-1 flex flex-wrap gap-2.5">
               <Link
@@ -122,7 +186,7 @@ export function MarketingFooter() {
         </div>
 
         <div className="mt-12 pt-6 border-t border-[#c9c6ff]/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-white/45">
-          <span>© {new Date().getFullYear()} AGENCY OS. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} AGENCY OS. Built for founders and creative operators.</span>
           <a href="#top" className="text-[#c9c6ff] hover:text-white transition-colors">
             Back to top ↑
           </a>

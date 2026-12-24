@@ -59,7 +59,7 @@ export function RingButton({
   className?: string;
 }) {
   return (
-    <span className={cn('ax-btn-ring', className)}>
+    <span className={cn('ax-btn-ring', className)} data-magnetic="true">
       <Link href={href} className="ax-btn">
         <RollText>
           {children} <span aria-hidden="true">→</span>
@@ -97,10 +97,15 @@ export function SectionHead({
   subtitle?: string;
   light?: boolean;
 }) {
+  const isPlainString = typeof title === 'string';
   return (
     <div className="max-w-3xl mx-auto text-center flex flex-col items-center gap-4 mb-12 px-4">
-      <CornerTag light={light}>{tag}</CornerTag>
+      <div data-reveal="true">
+        <CornerTag light={light}>{tag}</CornerTag>
+      </div>
       <h2
+        data-split={isPlainString ? 'true' : undefined}
+        data-reveal={!isPlainString ? 'true' : undefined}
         className={cn(
           'text-3xl sm:text-4xl lg:text-[2.7rem] font-medium tracking-[-0.03em] leading-[1.18]',
           light ? 'text-[#13141a]' : 'text-white'
@@ -110,6 +115,7 @@ export function SectionHead({
       </h2>
       {subtitle && (
         <p
+          data-reveal="true"
           className={cn(
             'text-sm sm:text-base max-w-2xl leading-relaxed',
             light ? 'text-[#4b4d61]' : 'text-white/70'
