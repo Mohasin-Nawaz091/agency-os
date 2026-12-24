@@ -2,11 +2,45 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, Loader2, Mail, MessageSquare, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
+import { InteractiveVisionShowcase, type DialStoryChapter } from './motion-engine';
 import { BoxedWord, CornerTag } from './primitives';
 
 const ROLE_OPTIONS = ['Founder', 'Agency', 'Studio'] as const;
 const TOPIC_OPTIONS = ['Demo', 'Custom Agents', 'Enterprise'] as const;
+
+const CONTACT_DIAL_CHAPTERS: DialStoryChapter[] = [
+  {
+    step: '01',
+    label: 'Solo Founders',
+    text: 'Turn a weekend launch idea into research, offer tiers, and a seven-day campaign.',
+    shape: 'shapes',
+  },
+  {
+    step: '02',
+    label: 'Digital Agencies',
+    text: 'Keep every client’s brand voice and positioning sharp without repeating briefs.',
+    shape: 'network',
+  },
+  {
+    step: '03',
+    label: 'Product Studios',
+    text: 'Move from client discovery notes straight into structured requirements and tasks.',
+    shape: 'tracks',
+  },
+  {
+    step: '04',
+    label: 'Growth Teams',
+    text: 'Draft calendars and launch series grounded in real strategy—always human-approved.',
+    shape: 'layers',
+  },
+  {
+    step: '05',
+    label: 'Your Studio',
+    text: 'Tell us what you are building and let’s tailor AGENCY OS around your workflow.',
+    shape: 'shield',
+  },
+];
 
 export function ContactClient() {
   const [name, setName] = useState('');
@@ -63,80 +97,33 @@ export function ContactClient() {
   }
 
   return (
-    <section className="relative pt-32 pb-24 px-5 sm:px-10 overflow-hidden">
-      <div
-        className="absolute inset-0 bg-[radial-gradient(ellipse_52%_72%_at_28%_42%,rgba(64,38,236,0.28),transparent_70%)] -z-10"
-        aria-hidden="true"
-      />
+    <div className="pt-28 pb-16 bg-[radial-gradient(ellipse_52%_75%_at_30%_45%,rgba(64,38,236,0.22),transparent_70%),radial-gradient(circle_at_80%_12%,rgba(64,38,236,0.14),transparent_40%),#000]">
+      {/* Top Heading */}
+      <div className="max-w-3xl mx-auto px-5 pt-6 pb-4 text-center flex flex-col items-center gap-4">
+        <CornerTag>Contact &amp; Walkthroughs</CornerTag>
+        <h1 className="text-4xl sm:text-5xl font-medium tracking-[-0.03em] leading-[1.12] text-white">
+          Bring Calm, Coordinated Work To <BoxedWord>Your Team</BoxedWord>
+        </h1>
+        <p className="text-sm sm:text-base text-white/70 max-w-xl leading-relaxed">
+          Spin the dial to explore how different teams run on AGENCY OS—or leave your details and
+          we&apos;ll help shape your workspace.
+        </p>
+      </div>
 
-      <div className="max-w-[1260px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        {/* Left Story & Direct Channels (AXROK Waitlist Left Column Style) */}
-        <div className="lg:col-span-6 space-y-6">
-          <CornerTag>Contact &amp; Walkthroughs</CornerTag>
-          <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-medium tracking-[-0.03em] leading-[1.12] text-white">
-            Bring Coordinated AI Execution To <BoxedWord>Your Agency</BoxedWord>
-          </h1>
-          <p className="text-base text-white/72 leading-relaxed max-w-xl">
-            Have questions about deploying AGENCY OS for your team, configuring custom specialist
-            agents, or isolating multiple client workspaces on Supabase? Send us a note—or jump
-            straight into a live workspace right now.
-          </p>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-            <div className="ax-cell p-5 space-y-2">
-              <div className="w-9 h-9 rounded-lg bg-[#4026ec]/25 border border-[#7a66ff]/40 flex items-center justify-center text-[#c9c6ff]">
-                <MessageSquare className="w-4 h-4" />
-              </div>
-              <h2 className="text-sm font-semibold text-white">Instant Self-Serve Access</h2>
-              <p className="text-xs text-white/65 leading-relaxed">
-                No waiting list required—create an organization account and run the 4-agent workflow
-                immediately.
-              </p>
-              <Link
-                href="/signup"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#c9c6ff] hover:text-white pt-1"
-              >
-                Create Workspace <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-
-            <div className="ax-cell p-5 space-y-2">
-              <div className="w-9 h-9 rounded-lg bg-[#4026ec]/25 border border-[#7a66ff]/40 flex items-center justify-center text-[#c9c6ff]">
-                <Mail className="w-4 h-4" />
-              </div>
-              <h2 className="text-sm font-semibold text-white">Architecture &amp; Partnerships</h2>
-              <p className="text-xs text-white/65 leading-relaxed">
-                Need custom PRD/SRS schemas, multi-provider routing advice, or dedicated onboarding?
-              </p>
-              <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#c9c6ff] pt-1">
-                <ShieldCheck className="w-3.5 h-3.5" /> Response within 24h
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Form Card (Exact AXROK .form-card + .segments + white .submit aesthetic!) */}
-        <div className="lg:col-span-6">
-          <div className="max-w-[490px] mx-auto lg:ml-auto">
-            <div className="mb-4">
-              <span className="inline-block border border-[#c9c6ff]/20 bg-[#0d0c14] rounded px-2.5 py-1 text-xs font-medium text-[#c9c6ff]">
-                For founders, agencies &amp; engineering teams
-              </span>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-white">
-                Get in touch.{' '}
-                <span className="text-[#c9c6ff] font-normal">Let&apos;s scope your workflow.</span>
-              </h2>
-            </div>
-
+      {/* Exact AXROK 3-Column Waitlist/Contact Layout: 3D Morphing Particles + Curved SVG Dial + Form Card! */}
+      <InteractiveVisionShowcase
+        chapters={CONTACT_DIAL_CHAPTERS}
+        rightSlot={
+          <div>
             {confirmation ? (
-              <div className="ax-form-card p-7 space-y-4">
+              <div className="ax-form-card p-7 space-y-4 text-left">
                 <div className="w-11 h-11 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-semibold text-white">Inquiry Received</h3>
+                <h2 className="text-xl font-semibold text-white">Message Received</h2>
                 <p className="text-sm text-white/75 leading-relaxed">{confirmation.summary}</p>
                 <div className="p-3 rounded-lg bg-[#141320] border border-[#c9c6ff]/20 text-xs font-mono text-[#c9c6ff]">
-                  Reference ID: {confirmation.referenceId}
+                  Reference: {confirmation.referenceId}
                 </div>
                 <div className="pt-2 flex flex-wrap gap-3">
                   <Link
@@ -158,11 +145,11 @@ export function ContactClient() {
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="ax-form-card p-5 sm:p-6 space-y-3.5">
+              <form onSubmit={handleSubmit} className="ax-form-card p-5 sm:p-6 space-y-3 text-left">
                 <div>
-                  <p className="text-base font-bold text-white">Send a message</p>
+                  <p className="text-base font-bold text-white">Talk with us</p>
                   <p className="text-xs text-white/60">
-                    Tell us about your team and what workflows you want to automate.
+                    Share what you are building and how you want your AI team to help.
                   </p>
                 </div>
 
@@ -175,63 +162,60 @@ export function ContactClient() {
                   </div>
                 )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <label className="block space-y-1 text-xs font-bold text-white">
-                    <span>Full name</span>
-                    <input
-                      type="text"
-                      required
-                      maxLength={80}
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="Sara Ahmed"
-                      className="ax-input"
-                    />
-                  </label>
+                <label className="block space-y-1 text-xs font-bold text-white">
+                  <span>Full name</span>
+                  <input
+                    type="text"
+                    required
+                    maxLength={80}
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Your name"
+                    className="ax-input"
+                  />
+                </label>
 
-                  <label className="block space-y-1 text-xs font-bold text-white">
-                    <span>Work email</span>
-                    <input
-                      type="email"
-                      required
-                      maxLength={120}
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="sara@agency.io"
-                      className="ax-input"
-                    />
-                  </label>
-                </div>
+                <label className="block space-y-1 text-xs font-bold text-white">
+                  <span>Work email</span>
+                  <input
+                    type="email"
+                    required
+                    maxLength={120}
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@company.com"
+                    className="ax-input"
+                  />
+                </label>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-2.5">
                   <label className="block space-y-1 text-xs font-bold text-white">
-                    <span>Organization / Agency</span>
+                    <span>Agency / Company</span>
                     <input
                       type="text"
                       maxLength={100}
                       value={organization}
                       onChange={(e) => setOrganization(e.target.value)}
-                      placeholder="Crescent Digital"
+                      placeholder="Optional"
                       className="ax-input"
                     />
                   </label>
 
                   <label className="block space-y-1 text-xs font-bold text-white">
-                    <span>WhatsApp / Phone (optional)</span>
+                    <span>WhatsApp (optional)</span>
                     <input
                       type="tel"
                       maxLength={32}
                       value={whatsapp}
                       onChange={(e) => setWhatsapp(e.target.value)}
-                      placeholder="+92 ..."
+                      placeholder="+"
                       className="ax-input"
                     />
                   </label>
                 </div>
 
-                {/* AXROK-style Segmented Selector 1: I represent a */}
-                <fieldset className="space-y-1.5">
-                  <legend className="text-xs font-bold text-white">I represent a</legend>
+                <fieldset className="space-y-1">
+                  <legend className="text-xs font-bold text-white">I am a</legend>
                   <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#0e0d17] border border-[#c9c6ff]/20">
                     {ROLE_OPTIONS.map((opt) => (
                       <button
@@ -250,9 +234,8 @@ export function ContactClient() {
                   </div>
                 </fieldset>
 
-                {/* AXROK-style Segmented Selector 2: Interested in */}
-                <fieldset className="space-y-1.5">
-                  <legend className="text-xs font-bold text-white">Interested in</legend>
+                <fieldset className="space-y-1">
+                  <legend className="text-xs font-bold text-white">Looking for</legend>
                   <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#0e0d17] border border-[#c9c6ff]/20">
                     {TOPIC_OPTIONS.map((opt) => (
                       <button
@@ -272,19 +255,18 @@ export function ContactClient() {
                 </fieldset>
 
                 <label className="block space-y-1 text-xs font-bold text-white">
-                  <span>How can we help?</span>
+                  <span>What do you want to build or delegate?</span>
                   <textarea
-                    rows={3}
+                    rows={2}
                     required
                     maxLength={1500}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Tell us about the deliverables, research, or campaigns your team runs…"
+                    placeholder="Tell us about your team and goals…"
                     className="ax-input resize-none"
                   />
                 </label>
 
-                {/* Anti-spam honeypot */}
                 <input
                   type="text"
                   tabIndex={-1}
@@ -298,7 +280,7 @@ export function ContactClient() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full min-h-[46px] rounded-xl bg-white text-[#13141a] font-extrabold text-sm flex items-center justify-center gap-2.5 hover:-translate-y-0.5 hover:shadow-[0_0_34px_rgba(201,198,255,0.55)] disabled:opacity-60 transition-all group"
+                  className="w-full min-h-[45px] rounded-xl bg-white text-[#13141a] font-extrabold text-sm flex items-center justify-center gap-2.5 hover:-translate-y-0.5 hover:shadow-[0_0_34px_rgba(201,198,255,0.55)] disabled:opacity-60 transition-all group"
                 >
                   {submitting ? (
                     <>
@@ -314,17 +296,17 @@ export function ContactClient() {
                 </button>
 
                 <p className="text-center text-[11px] text-white/55">
-                  Want to jump right in?{' '}
+                  Ready to dive in immediately?{' '}
                   <Link href="/signup" className="text-[#c9c6ff] underline hover:text-white">
-                    Create a free workspace instantly
+                    Create your workspace free
                   </Link>
                   .
                 </p>
               </form>
             )}
           </div>
-        </div>
-      </div>
-    </section>
+        }
+      />
+    </div>
   );
 }
