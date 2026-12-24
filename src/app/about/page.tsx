@@ -2,17 +2,23 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
-  Database,
+  Compass,
   Eye,
-  Layers,
-  Lock,
-  Radio,
-  Server,
-  ShieldAlert,
-  Sparkles,
-  Users,
+  Feather,
+  Flame,
+  HeartHandshake,
+  ShieldCheck,
 } from 'lucide-react';
 import { MarketingShell } from '@/components/marketing/marketing-shell';
+import {
+  ClosingTunnelCanvas,
+  HeroWaveCanvas,
+  Poster3D,
+} from '@/components/marketing/three-scenes';
+import {
+  InteractiveVisionShowcase,
+  type DialStoryChapter,
+} from '@/components/marketing/motion-engine';
 import {
   BoxedWord,
   CornerTag,
@@ -21,175 +27,191 @@ import {
 } from '@/components/marketing/primitives';
 
 export const metadata: Metadata = {
-  title: 'About',
+  title: 'About & Vision',
   description:
-    'Learn about the vision, safety principles, specialist AI workforce, and Supabase architecture behind AGENCY OS.',
+    'The founder vision behind AGENCY OS: why small teams deserve one calm, compounding Company Brain and a coordinated AI workforce under human direction.',
 };
 
-const CORE_PRINCIPLES = [
+const VISION_PILLARS = [
+  {
+    icon: Compass,
+    title: 'Memory Should Compound, Never Evaporate',
+    description:
+      'Every campaign you run, positioning choice you refine, and client brief you write should make your workspace wiser tomorrow—never vanish into yesterday’s closed tab.',
+  },
+  {
+    icon: Feather,
+    title: 'Specialists Outperform Generalists',
+    description:
+      'Great studios do not ask one person to conduct market research, shape product specs, and write launch copy in a single breath. Focused minds produce sharper craft.',
+  },
   {
     icon: Eye,
-    title: 'Epistemic Honesty Over AI Theater',
+    title: 'Honest Clarity Over Confident Guesswork',
     description:
-      'Agents never pretend to browse live websites when offline, never invent fake citations, and always separate Verified Company Facts from working assumptions and unknowns.',
+      'We believe tools should tell you what they actually know from your company truth—and openly highlight assumptions and unknowns you still need to test with real customers.',
   },
   {
-    icon: ShieldAlert,
-    title: 'Human-In-The-Loop By Default',
+    icon: ShieldCheck,
+    title: 'The Founder Always Holds The Pen',
     description:
-      'AGENCY OS reduces repetitive coordination and drafting—it does not take unauthorized external actions. Social posts, campaigns, and key decisions stay under explicit founder approval.',
+      'AI should clear away repetitive coordination, blank-page friction, and scattered drafting—while every strategic call and public word waits for your sign-off.',
   },
   {
-    icon: Lock,
-    title: 'Strict Organization Isolation (RLS)',
+    icon: Flame,
+    title: 'Calm Momentum Under Pressure',
     description:
-      'Every workspace table and Storage bucket enforces PostgreSQL Row Level Security policies tied to authenticated organization membership.',
+      'Launch weeks are intense enough. Your workspace saves finished work at every step and keeps moving smoothly even when an external model is busy.',
   },
   {
-    icon: Layers,
-    title: 'Vendor-Agnostic Resilience',
+    icon: HeartHandshake,
+    title: 'Built For Independent Builders',
     description:
-      'Server-only adapters abstract Google Gemini, OpenAI, and optional Anthropic behind one structured output contract with automatic quota and availability failover.',
+      'Whether you are a solo founder or a ten-person digital agency, you deserve the operational leverage and creative rhythm of a world-class studio.',
   },
 ];
 
-const SUPABASE_PILLARS = [
+const STORY_CHAPTERS: DialStoryChapter[] = [
   {
-    icon: Users,
-    name: 'Supabase Auth',
-    role: 'PKCE session management, email authentication, and SSR middleware route protection.',
+    step: 'Spark',
+    label: 'Why We Started',
+    text: 'We watched brilliant founders spend more time re-briefing tools than serving clients.',
+    shape: 'shapes',
   },
   {
-    icon: Database,
-    name: 'PostgreSQL 15-Table Core',
-    role: 'Normalized schema for organizations, profiles, projects, agents, workflows, tasks, deliverables, and approvals.',
+    step: 'Truth',
+    label: 'One Shared Brain',
+    text: 'When a team shares one living memory, every new project begins ten steps ahead.',
+    shape: 'network',
   },
   {
-    icon: Lock,
-    name: 'Row Level Security (RLS)',
-    role: 'Database-enforced tenant isolation across all relational tables and private file buckets.',
+    step: 'Rhythm',
+    label: 'Coordinated Flow',
+    text: 'Research informs Strategy, and Strategy informs Storytelling—in natural order.',
+    shape: 'tracks',
   },
   {
-    icon: Server,
-    name: 'Supabase Storage',
-    role: 'Private company-files bucket storing uploaded Markdown, text, CSV, and JSON briefs with org-scoped paths.',
+    step: 'Craft',
+    label: 'Work You Can Show',
+    text: 'The goal is never a clever chat reply; the goal is a finished brief ready to ship.',
+    shape: 'layers',
   },
   {
-    icon: Radio,
-    name: 'Supabase Realtime',
-    role: 'Live Postgres change subscriptions streaming task status transitions and activity logs to the browser.',
-  },
-  {
-    icon: Sparkles,
-    name: 'pgvector (768-dim HNSW)',
-    role: 'Semantic similarity retrieval combined with full-text tsvector indexing over Company Brain chunks.',
+    step: 'Trust',
+    label: 'Human Direction',
+    text: 'Taste, judgment, and accountability belong to the founder—always.',
+    shape: 'shield',
   },
 ];
 
 export default function AboutPage() {
   return (
     <MarketingShell>
-      {/* Inner Hero */}
-      <section className="relative pt-36 pb-20 px-5 text-center ax-inner-aura overflow-hidden">
+      {/* Inner 3D Hero */}
+      <section className="relative min-h-[640px] pt-36 pb-24 px-5 flex items-center justify-center text-center overflow-hidden isolation-auto">
+        <HeroWaveCanvas />
+        <div className="absolute inset-0 ax-inner-aura -z-10" aria-hidden="true" />
+        <div
+          className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-b from-transparent to-black -z-10"
+          aria-hidden="true"
+        />
+
         <div className="max-w-4xl mx-auto flex flex-col items-center gap-5">
-          <CornerTag>About AGENCY OS</CornerTag>
-          <h1 className="text-4xl sm:text-6xl font-medium tracking-[-0.03em] leading-[1.12] text-white">
-            Not Another Chatbot. An Operating System For <BoxedWord>Builders</BoxedWord>
+          <div data-reveal="true">
+            <CornerTag>Our Vision</CornerTag>
+          </div>
+          <h1 className="text-4xl sm:text-6xl lg:text-[4.1rem] font-medium tracking-[-0.03em] leading-[1.12] text-white">
+            Give Every Ambitious Team The Leverage Of A <BoxedWord>Coordinated Studio</BoxedWord>
           </h1>
-          <p className="text-base sm:text-lg text-white/75 max-w-2xl leading-relaxed">
-            We built AGENCY OS for startup founders, digital agencies, software studios, and lean
-            operators who need AI specialists that share institutional memory, coordinate real
-            deliverables, and keep humans in command.
+          <p
+            data-reveal="true"
+            className="text-base sm:text-lg text-white/75 max-w-2xl leading-relaxed"
+          >
+            AGENCY OS began with a simple conviction: founders didn&apos;t start companies to copy
+            and paste context between ten tabs. They started to build meaningful work—with clarity,
+            speed, and unmistakable taste.
           </p>
         </div>
       </section>
 
-      {/* Mission Narrative */}
-      <section className="py-14 px-5 sm:px-10 max-w-[1080px] mx-auto">
-        <div className="ax-bento p-7 sm:p-11 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 space-y-4">
-            <CornerTag>Our Core Thesis</CornerTag>
-            <h2 className="text-2xl sm:text-3xl font-medium text-white tracking-tight leading-snug">
-              Founders Lose Hours Every Day Repeating Context Across Disconnected Tools
+      {/* Founder Vision Manifesto Bento */}
+      <section className="py-12 px-5 sm:px-10 max-w-[1140px] mx-auto">
+        <div
+          data-reveal="true"
+          className="ax-bento p-7 sm:p-11 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+        >
+          <div className="lg:col-span-7 space-y-5">
+            <CornerTag>The Founder&apos;s Thesis</CornerTag>
+            <h2
+              data-split="true"
+              className="text-2xl sm:text-3xl font-medium text-white tracking-tight leading-snug"
+            >
+              Small Teams Don&apos;t Lack Ideas—They Drown In Fragmented Context
             </h2>
-            <p className="text-sm sm:text-base text-white/72 leading-relaxed">
-              Every time a small agency kicks off a campaign or product sprint, the same company
-              positioning, target audience, pricing tiers, and past decisions get re-explained from
-              scratch—across research docs, PRD drafts, and marketing threads.
+            <p className="text-sm sm:text-base text-white/75 leading-relaxed">
+              Walk inside almost any growing startup or digital agency and you see the same quiet
+              tax: every new launch, client pitch, or product sprint starts by hunting down old
+              notes, rewriting what the company stands for, and prompting blank chat windows that
+              forget everything the moment you close them.
             </p>
-            <p className="text-sm sm:text-base text-white/72 leading-relaxed">
-              AGENCY OS solves this with a single architectural promise:{' '}
-              <strong className="text-white">
-                one workspace, one shared Company Brain, and a coordinated AI workforce
-              </strong>{' '}
-              where every task transition, source citation, and deliverable is durably saved.
+            <p className="text-sm sm:text-base text-white/75 leading-relaxed">
+              Our vision for <strong className="text-white">AGENCY OS</strong> is the opposite of
+              chat noise. We imagined one calm operating home where your brand voice, offers,
+              market lessons, and approved decisions live permanently—and where specialized AI
+              colleagues collaborate in sequence to hand you thoughtful, structured deliverables
+              you can stand behind.
             </p>
           </div>
 
-          <div className="lg:col-span-5 grid grid-cols-2 gap-3">
-            {[
-              { num: '04', label: 'Specialist AI Roles' },
-              { num: '10', label: 'Deliverable Formats' },
-              { num: '15', label: 'RLS-Protected Tables' },
-              { num: '100%', label: 'Human Approval Control' },
-            ].map((stat) => (
-              <div key={stat.label} className="ax-cell p-5 text-center space-y-1.5">
-                <b className="ax-display ax-stat-num text-3xl sm:text-4xl font-normal block">
-                  {stat.num}
-                </b>
-                <p className="text-xs text-white/70 font-medium">{stat.label}</p>
+          <div className="lg:col-span-5 grid grid-cols-2 gap-3.5">
+            <div className="col-span-2 rounded-xl overflow-hidden h-48 relative border border-[#c9c6ff]/20 group">
+              <Poster3D art="network" tone="violet" aspect={1.9} />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4">
+                <span className="text-xs font-semibold text-white">
+                  One compounding Company Brain across every launch
+                </span>
               </div>
-            ))}
+            </div>
+            <div className="ax-cell p-5 text-center space-y-1">
+              <b className="ax-display ax-stat-num text-3xl sm:text-4xl font-normal block">01</b>
+              <p className="text-xs text-white/70 font-medium">Shared Memory</p>
+            </div>
+            <div className="ax-cell p-5 text-center space-y-1">
+              <b className="ax-display ax-stat-num text-3xl sm:text-4xl font-normal block">100%</b>
+              <p className="text-xs text-white/70 font-medium">Founder Control</p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 4 Non-Negotiable Principles */}
-      <section className="py-16 px-5 sm:px-10 max-w-[1220px] mx-auto">
-        <SectionHead
-          tag="Operating Principles"
-          title="Built For Reliability, Transparency, And Founder Control"
-        />
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {CORE_PRINCIPLES.map((p) => {
-            const Icon = p.icon;
-            return (
-              <div key={p.title} className="ax-cell p-6 sm:p-7 space-y-3">
-                <div className="w-10 h-10 rounded-lg bg-[#4026ec]/25 border border-[#7a66ff]/45 flex items-center justify-center text-[#c9c6ff]">
-                  <Icon className="w-5 h-5" />
-                </div>
-                <h3 className="text-lg font-semibold text-white">{p.title}</h3>
-                <p className="text-sm text-white/70 leading-relaxed">{p.description}</p>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Contrast Lavender-Paper Island: Infrastructure Stack */}
-      <section className="px-3 sm:px-6 my-10">
-        <div className="max-w-[1340px] mx-auto ax-paper-island py-16 px-5 sm:px-12">
+      {/* Contrast Lavender-Paper Island: The 6 Beliefs Behind AGENCY OS (Zero Tech Stack Jargon!) */}
+      <section className="px-3 sm:px-6 my-14">
+        <div className="max-w-[1360px] mx-auto ax-paper-island py-20 px-5 sm:px-12">
           <SectionHead
             light
-            tag="Technical Foundation"
-            title="Powered By Next.js, TypeScript & Six Meaningful Supabase Pillars"
-            subtitle="Every database feature serves a concrete user-facing workflow—zero decorative bloat or mock persistence."
+            tag="What We Believe"
+            title="Six Principles Guiding How AGENCY OS Works Every Day"
+            subtitle="We designed AGENCY OS around how real creative directors, strategists, and founders actually think and ship."
           />
 
-          <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {SUPABASE_PILLARS.map((pillar) => {
+          <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {VISION_PILLARS.map((pillar) => {
               const Icon = pillar.icon;
               return (
                 <div
-                  key={pillar.name}
-                  className="rounded-xl bg-white border border-[#4026ec]/18 p-5 space-y-2.5 shadow-sm"
+                  key={pillar.title}
+                  data-reveal="true"
+                  className="rounded-2xl bg-white border border-[#4026ec]/15 p-6 space-y-3 shadow-sm transition-transform duration-300 hover:-translate-y-1"
                 >
-                  <div className="w-9 h-9 rounded-lg bg-[#4026ec]/10 text-[#4026ec] flex items-center justify-center">
-                    <Icon className="w-4 h-4" />
+                  <div className="w-10 h-10 rounded-xl bg-[#4026ec]/10 text-[#4026ec] flex items-center justify-center">
+                    <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="text-base font-semibold text-[#13141a]">{pillar.name}</h3>
-                  <p className="text-xs text-[#4b4d61] leading-relaxed">{pillar.role}</p>
+                  <h3 className="text-base font-semibold text-[#13141a] leading-snug">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#4b4d61] leading-relaxed">
+                    {pillar.description}
+                  </p>
                 </div>
               );
             })}
@@ -197,22 +219,51 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Who Uses AGENCY OS + CTA */}
-      <section className="py-20 px-5 text-center max-w-4xl mx-auto space-y-7">
-        <CornerTag>Who We Serve</CornerTag>
-        <h2 className="text-3xl sm:text-5xl font-medium tracking-tight text-white">
-          Designed For Solo Founders, Digital Agencies &amp; Product Studios
-        </h2>
-        <p className="text-sm sm:text-base text-white/70 max-w-2xl mx-auto leading-relaxed">
-          Whether you are launching a new agency, scoping a client software build, or aligning
-          research and go-to-market campaigns, AGENCY OS gives your team a persistent brain that
-          compounds with every workflow.
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-          <RingButton href="/signup">Start Your Workspace</RingButton>
-          <Link href="/contact" className="ax-btn-ghost">
-            Talk To Our Team
-          </Link>
+      {/* Interactive 3D Particle Morphing Vision Dial */}
+      <section className="py-10">
+        <SectionHead
+          tag="The Philosophy In Motion"
+          title="Five Chapters From Blank Chat To Directed Studio Work"
+          subtitle="Drag or click the arc dial to watch the 3D particle sculpture morph across each chapter of our vision."
+        />
+        <InteractiveVisionShowcase
+          chapters={STORY_CHAPTERS}
+          rightSlot={
+            <div className="ax-cell p-7 space-y-4">
+              <CornerTag>Who We Build For</CornerTag>
+              <h3 className="text-xl sm:text-2xl font-medium text-white leading-snug">
+                Made For Founders, Digital Agencies &amp; Creative Operators
+              </h3>
+              <p className="text-xs sm:text-sm text-white/70 leading-relaxed">
+                We don&apos;t promise to replace human taste or run your company on autopilot. We
+                give you a tireless, well-briefed team of specialist minds so you can spend your
+                best hours on strategy, relationships, and craft.
+              </p>
+              <div className="pt-2 flex flex-wrap gap-3">
+                <RingButton href="/signup">Start Your Workspace</RingButton>
+                <Link href="/contact" className="ax-btn-ghost text-xs">
+                  Say Hello
+                </Link>
+              </div>
+            </div>
+          }
+        />
+      </section>
+
+      {/* 3D Closing Tunnel CTA */}
+      <section className="relative min-h-[560px] py-24 px-5 grid place-items-center text-center overflow-hidden isolation-auto">
+        <ClosingTunnelCanvas />
+        <div className="absolute inset-0 ax-closing-vignette -z-10" aria-hidden="true" />
+        <div className="max-w-3xl mx-auto flex flex-col items-center gap-7">
+          <h2
+            data-reveal="true"
+            className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] leading-[1.18] text-white"
+          >
+            Experience Calm, Coordinated Work Inside <BoxedWord>AGENCY OS</BoxedWord>
+          </h2>
+          <div data-reveal="true">
+            <RingButton href="/app">Open Command Center</RingButton>
+          </div>
         </div>
       </section>
     </MarketingShell>
