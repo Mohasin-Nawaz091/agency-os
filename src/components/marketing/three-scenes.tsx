@@ -504,7 +504,7 @@ export function HeroWaveCanvas({ variant = 'home' }: { variant?: HeroSceneVarian
           vec4 mv = modelViewMatrix * vec4(p, 1.0);
           gl_Position = projectionMatrix * mv;
           gl_PointSize = (23.0 + wave * 14.0) / -mv.z;
-          fade = smoothstep(34.0, 10.0, -mv.z) * smoothstep(19.0, 5.5, abs(p.x)) * (0.28 + wave * 0.24);
+          fade = smoothstep(34.0, 10.0, -mv.z) * smoothstep(19.0, 5.5, abs(p.x)) * (0.36 + wave * 0.3);
         }
       `,
       fragmentShader: `
@@ -528,9 +528,9 @@ export function HeroWaveCanvas({ variant = 'home' }: { variant?: HeroSceneVarian
     const glassViolet = new THREE.MeshPhysicalMaterial({
       color: 0x7a66ff,
       emissive: 0x4026ec,
-      emissiveIntensity: 0.35,
+      emissiveIntensity: 0.45,
       transparent: true,
-      opacity: 0.07,
+      opacity: 0.14,
       roughness: 0.15,
       metalness: 0.1,
       depthWrite: false,
@@ -539,9 +539,9 @@ export function HeroWaveCanvas({ variant = 'home' }: { variant?: HeroSceneVarian
     const glassLavender = new THREE.MeshPhysicalMaterial({
       color: 0xd8d5ff,
       emissive: 0x7a66ff,
-      emissiveIntensity: 0.3,
+      emissiveIntensity: 0.4,
       transparent: true,
-      opacity: 0.06,
+      opacity: 0.12,
       roughness: 0.15,
       metalness: 0.1,
       depthWrite: false,
@@ -604,7 +604,7 @@ export function HeroWaveCanvas({ variant = 'home' }: { variant?: HeroSceneVarian
         new THREE.LineBasicMaterial({
           color: s.edgeColor,
           transparent: true,
-          opacity: 0.3,
+          opacity: 0.42,
           blending: THREE.AdditiveBlending,
         })
       );
@@ -616,7 +616,7 @@ export function HeroWaveCanvas({ variant = 'home' }: { variant?: HeroSceneVarian
           new THREE.MeshBasicMaterial({
             color: 0xc9c6ff,
             transparent: true,
-            opacity: 0.16,
+            opacity: 0.22,
             blending: THREE.AdditiveBlending,
           })
         );
