@@ -476,7 +476,13 @@ button:focus-visible .ax-roll > span {
   user-select: none;
 }
 
-/* 3D Canvas Containers */
+/* 3D Canvas Containers — Positive stacking inside isolated sections so canvases never hide behind .mkt-shell background */
+.ax-3d-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
 .ax-hero-canvas,
 .ax-closing-canvas,
 .ax-showreel {
@@ -486,17 +492,24 @@ button:focus-visible .ax-roll > span {
 }
 
 .ax-hero-canvas {
-  z-index: -2;
+  z-index: 1;
 }
 
 .ax-closing-canvas {
-  z-index: -2;
+  z-index: 1;
 }
 
 .ax-closing-vignette {
+  z-index: 2;
+  pointer-events: none;
   background:
-    radial-gradient(ellipse 42% 38% at 50% 50%, rgba(0, 0, 0, 0.86), transparent),
-    linear-gradient(#000, transparent 18%, transparent 82%, #000);
+    radial-gradient(
+      ellipse 34% 30% at 50% 50%,
+      rgba(0, 0, 0, 0.78) 0%,
+      rgba(0, 0, 0, 0.25) 62%,
+      rgba(0, 0, 0, 0) 100%
+    ),
+    linear-gradient(180deg, #000000 0%, transparent 16%, transparent 84%, #000000 100%);
 }
 
 .ax-hero-canvas canvas,
