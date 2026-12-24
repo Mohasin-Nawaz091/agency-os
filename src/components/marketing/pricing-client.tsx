@@ -141,8 +141,9 @@ export function PricingClient() {
           className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-black z-[2] pointer-events-none"
           aria-hidden="true"
         />
+        <div className="ax-hero-text-shield" aria-hidden="true" />
 
-        <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center gap-5">
+        <div className="relative z-20 max-w-4xl mx-auto flex flex-col items-center gap-5">
           <div data-reveal="true">
             <CornerTag>Simple Pricing</CornerTag>
           </div>
@@ -307,7 +308,7 @@ export function PricingClient() {
       <section className="ax-3d-section min-h-[540px] py-24 px-5 grid place-items-center text-center">
         <ClosingTunnelCanvas />
         <div className="absolute inset-0 ax-closing-vignette" aria-hidden="true" />
-        <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center gap-7">
+        <div className="relative z-20 max-w-3xl mx-auto flex flex-col items-center gap-7">
           <h2
             data-reveal="true"
             className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] leading-[1.18] text-white"

@@ -108,8 +108,9 @@ export function ContactClient() {
           className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-black z-[2] pointer-events-none"
           aria-hidden="true"
         />
+        <div className="ax-hero-text-shield" aria-hidden="true" />
 
-        <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center gap-4">
+        <div className="relative z-20 max-w-3xl mx-auto flex flex-col items-center gap-4">
           <CornerTag>Contact &amp; Walkthroughs</CornerTag>
           <h1 className="text-4xl sm:text-6xl font-medium tracking-[-0.03em] leading-[1.12] text-white">
             Bring Calm, Coordinated Work To <BoxedWord>Your Team</BoxedWord>

@@ -441,32 +441,39 @@ function useThreeCanvas(
 }
 
 // ============================================================================
-// 1. HERO 3D WAVE FIELD + STUDIO-LIT 3D SCULPTURES + WIREFRAME HALOS
+// 1. HERO 3D WAVE FIELD + TRANSLUCENT HOLOGRAPHIC 3D POLYHEDRA (AIRY BACKGROUND)
 // ============================================================================
 export type HeroSceneVariant = 'home' | 'workflow' | 'vision' | 'pricing' | 'contact';
-
-const HERO_VARIANT_SCULPTURES: Record<HeroSceneVariant, [SculptureArt, SculptureArt]> = {
-  home: ['network', 'layers'],
-  workflow: ['timeline', 'cursor'],
-  vision: ['design', 'network'],
-  pricing: ['layers', 'shield'],
-  contact: ['cursor', 'envelope'],
-};
 
 export function HeroWaveCanvas({ variant = 'home' }: { variant?: HeroSceneVariant }) {
   const ref = useRef<HTMLDivElement>(null);
 
-  useThreeCanvas(ref, (renderer) => {
+  useThreeCanvas(ref, () => {
     const scene = new THREE.Scene();
-    setupStudioEnvironment(renderer, scene);
 
     const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
     camera.position.set(0, 0, 14);
 
-    // 1. Undulating 9,100-particle GLSL wave floor
+    // Soft ambient + violet/lavender lights so 3D elements glow brightly with zero dark black shadows
+    scene.add(new THREE.AmbientLight(0xc9c6ff, 1.8));
+    const pointA = new THREE.PointLight(0x8c78ff, 18, 40);
+    pointA.position.set(-6, 4, 6);
+    const pointB = new THREE.PointLight(0xc9c6ff, 16, 40);
+    pointB.position.set(6, -3, 6);
+    scene.add(pointA, pointB);
+
+    // 1. Undulating 9,100-particle GLSL wave floor (airy, luminous, semi-transparent)
+    const paletteByVariant: Record<HeroSceneVariant, number> = {
+      home: 0x9b8aff,
+      workflow: 0x8f7dff,
+      vision: 0xb1a4ff,
+      pricing: 0x9583ff,
+      contact: 0xa497ff,
+    };
+
     const uniforms = {
       time: { value: 0 },
-      color: { value: new THREE.Color(0x9b8aff) },
+      color: { value: new THREE.Color(paletteByVariant[variant]) },
     };
 
     const positions = new Float32Array(130 * 70 * 3);
@@ -474,8 +481,8 @@ export function HeroWaveCanvas({ variant = 'home' }: { variant?: HeroSceneVarian
       for (let iz = 0; iz < 70; iz++) {
         const idx = (ix * 70 + iz) * 3;
         positions[idx] = (ix - 65) * 0.34;
-        positions[idx + 1] = -4.65;
-        positions[idx + 2] = (iz - 70) * 0.34 + 6.5;
+        positions[idx + 1] = -5.1;
+        positions[idx + 2] = (iz - 70) * 0.34 + 6.0;
       }
     }
 
@@ -492,12 +499,12 @@ export function HeroWaveCanvas({ variant = 'home' }: { variant?: HeroSceneVarian
         varying float fade;
         void main() {
           vec3 p = position;
-          float wave = sin(p.x * 0.45 + time * 0.95) * cos(p.z * 0.5 + time * 0.65);
-          p.y += wave * 0.72;
+          float wave = sin(p.x * 0.45 + time * 0.88) * cos(p.z * 0.5 + time * 0.6);
+          p.y += wave * 0.65;
           vec4 mv = modelViewMatrix * vec4(p, 1.0);
           gl_Position = projectionMatrix * mv;
-          gl_PointSize = (28.0 + wave * 16.0) / -mv.z;
-          fade = smoothstep(34.0, 9.0, -mv.z) * smoothstep(20.0, 5.0, abs(p.x)) * (0.62 + wave * 0.45);
+          gl_PointSize = (23.0 + wave * 14.0) / -mv.z;
+          fade = smoothstep(34.0, 10.0, -mv.z) * smoothstep(19.0, 5.5, abs(p.x)) * (0.42 + wave * 0.34);
         }
       `,
       fragmentShader: `
@@ -506,7 +513,7 @@ export function HeroWaveCanvas({ variant = 'home' }: { variant?: HeroSceneVarian
         void main() {
           float d = length(gl_PointCoord - 0.5);
           if (d > 0.5) discard;
-          gl_FragColor = vec4(color, fade * (1.0 - d * 1.85));
+          gl_FragColor = vec4(color, fade * (1.0 - d * 2.0));
         }
       `,
     });
@@ -514,71 +521,114 @@ export function HeroWaveCanvas({ variant = 'home' }: { variant?: HeroSceneVarian
     const wavePoints = new THREE.Points(waveGeo, waveMat);
     scene.add(wavePoints);
 
-    // 2. Flanking Glossy 3D Clearcoat Sculptures (Left & Right of Hero Headline)
-    const [leftArt, rightArt] = HERO_VARIANT_SCULPTURES[variant];
-    const leftSculpture = buildSculpture(leftArt);
-    leftSculpture.scale.setScalar(0.95);
-    const rightSculpture = buildSculpture(rightArt);
-    rightSculpture.scale.setScalar(0.95);
+    // 2. Airy, Translucent 3D Wireframe + Soft Holographic Glass Polyhedra on Outer Periphery
+    //    Positioned wide & deep (-z) so they NEVER cross in front of or darken the center headline!
+    const polyGroup = new THREE.Group();
 
-    // Add glowing orbital rings around the two hero sculptures
-    const orbitMat = new THREE.MeshBasicMaterial({
-      color: 0xc9c6ff,
+    const glassViolet = new THREE.MeshPhysicalMaterial({
+      color: 0x7a66ff,
+      emissive: 0x4026ec,
+      emissiveIntensity: 0.55,
       transparent: true,
-      opacity: 0.42,
-    });
-    const leftOrbit = new THREE.Mesh(new THREE.TorusGeometry(2.15, 0.018, 10, 120), orbitMat);
-    leftOrbit.rotation.x = 1.15;
-    leftSculpture.add(leftOrbit);
-
-    const rightOrbit = new THREE.Mesh(new THREE.TorusGeometry(2.15, 0.018, 10, 120), orbitMat);
-    rightOrbit.rotation.x = -1.1;
-    rightSculpture.add(rightOrbit);
-
-    scene.add(leftSculpture, rightSculpture);
-
-    // 3. Floating 3D Crystal Polyhedra (Solid Glossy Inner Core + Bright Wireframe Outer Cage)
-    const crystalGroup = new THREE.Group();
-    const coreMatViolet = makeMat(0x4026ec, { roughness: 0.2, metalness: 0.25 });
-    const coreMatGlass = makeMat(0x9a8cff, {
-      transmission: 0.78,
-      transparent: true,
-      opacity: 0.88,
-      roughness: 0.14,
+      opacity: 0.22,
+      roughness: 0.15,
+      metalness: 0.1,
+      depthWrite: false,
     });
 
-    const crystalSpecs: Array<{
+    const glassLavender = new THREE.MeshPhysicalMaterial({
+      color: 0xd8d5ff,
+      emissive: 0x7a66ff,
+      emissiveIntensity: 0.45,
+      transparent: true,
+      opacity: 0.18,
+      roughness: 0.15,
+      metalness: 0.1,
+      depthWrite: false,
+    });
+
+    const specs: Array<{
       geo: THREE.BufferGeometry;
-      nx: number; // normalized X multiplier against visible half-width
+      nx: number; // outer periphery X multiplier (±0.78..0.92 keeps center corridor completely clear)
       y: number;
       z: number;
-      wireColor: number;
-      glass?: boolean;
+      edgeColor: number;
+      lavender?: boolean;
+      hasOrbit?: boolean;
     }> = [
-      { geo: new THREE.OctahedronGeometry(1.15), nx: -0.58, y: 2.85, z: -2.5, wireColor: 0xc9c6ff },
-      { geo: new THREE.IcosahedronGeometry(1.05), nx: 0.6, y: 2.75, z: -2.2, wireColor: 0x7a66ff, glass: true },
-      { geo: new THREE.OctahedronGeometry(0.85), nx: 0.52, y: -2.6, z: -1.8, wireColor: 0xc9c6ff },
-      { geo: new RoundedBoxGeometry(1.1, 1.1, 1.1, 3, 0.18), nx: -0.52, y: -2.5, z: -2.0, wireColor: 0x7a66ff, glass: true },
+      {
+        geo: new THREE.OctahedronGeometry(2.05),
+        nx: -0.84,
+        y: 1.25,
+        z: -3.2,
+        edgeColor: 0x8f7dff,
+        hasOrbit: true,
+      },
+      {
+        geo: new THREE.IcosahedronGeometry(1.75),
+        nx: 0.84,
+        y: -0.55,
+        z: -2.8,
+        edgeColor: 0xc9c6ff,
+        lavender: true,
+        hasOrbit: true,
+      },
+      {
+        geo: new THREE.OctahedronGeometry(1.05),
+        nx: 0.68,
+        y: 3.35,
+        z: -4.5,
+        edgeColor: 0xc9c6ff,
+        lavender: true,
+      },
+      {
+        geo: new RoundedBoxGeometry(1.35, 1.35, 1.35, 2, 0.2),
+        nx: -0.68,
+        y: -2.75,
+        z: -3.8,
+        edgeColor: 0x9b8aff,
+      },
     ];
 
-    const crystalNodes = crystalSpecs.map((spec) => {
+    const nodes = specs.map((s) => {
       const holder = new THREE.Group();
-      const core = new THREE.Mesh(spec.geo, spec.glass ? coreMatGlass : coreMatViolet);
-      core.scale.setScalar(0.68);
+
+      // Translucent glowing inner glass core (zero dark shadow!)
+      const core = new THREE.Mesh(s.geo, s.lavender ? glassLavender : glassViolet);
+      core.scale.setScalar(0.92);
+      holder.add(core);
+
+      // Luminous semi-transparent wireframe edges
       const wire = new THREE.LineSegments(
-        new THREE.EdgesGeometry(spec.geo),
+        new THREE.EdgesGeometry(s.geo),
         new THREE.LineBasicMaterial({
-          color: spec.wireColor,
+          color: s.edgeColor,
           transparent: true,
-          opacity: 0.75,
+          opacity: 0.48,
+          blending: THREE.AdditiveBlending,
         })
       );
-      holder.add(core, wire);
-      crystalGroup.add(holder);
-      return { holder, spec };
+      holder.add(wire);
+
+      if (s.hasOrbit) {
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(2.45, 0.016, 8, 110),
+          new THREE.MeshBasicMaterial({
+            color: 0xc9c6ff,
+            transparent: true,
+            opacity: 0.26,
+            blending: THREE.AdditiveBlending,
+          })
+        );
+        ring.rotation.x = 1.15;
+        holder.add(ring);
+      }
+
+      polyGroup.add(holder);
+      return { holder, spec: s };
     });
 
-    scene.add(crystalGroup);
+    scene.add(polyGroup);
 
     return {
       scene,
@@ -586,53 +636,29 @@ export function HeroWaveCanvas({ variant = 'home' }: { variant?: HeroSceneVarian
       update: (t, ptr) => {
         uniforms.time.value = t;
 
-        // Compute responsive horizontal spread so sculptures frame the text cleanly on any aspect ratio
-        const vHalf = Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * 15.2;
-        const hHalf = Math.max(3.6, Math.min(9.6, vHalf * camera.aspect));
-        const flankX = Math.max(3.4, hHalf * 0.74);
+        const vHalf = Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * 17.0;
+        const hHalf = Math.max(6.2, Math.min(12.2, vHalf * camera.aspect));
 
-        leftSculpture.position.set(
-          -flankX,
-          0.25 + 0.32 * Math.sin(t * 0.75),
-          -1.4
-        );
-        leftSculpture.rotation.set(
-          0.16 + 0.18 * ptr.y,
-          -0.35 + 0.28 * Math.sin(t * 0.45) + 0.25 * ptr.x,
-          -0.06
-        );
-
-        rightSculpture.position.set(
-          flankX,
-          -0.15 + 0.32 * Math.cos(t * 0.7),
-          -1.4
-        );
-        rightSculpture.rotation.set(
-          0.14 - 0.18 * ptr.y,
-          0.38 + 0.28 * Math.cos(t * 0.42) + 0.25 * ptr.x,
-          0.06
-        );
-
-        crystalNodes.forEach(({ holder, spec }, idx) => {
+        nodes.forEach(({ holder, spec }, idx) => {
           holder.position.set(
             hHalf * spec.nx,
-            spec.y + 0.34 * Math.sin(0.65 * t + idx * 1.9),
+            spec.y + 0.35 * Math.sin(0.6 * t + idx * 2.0),
             spec.z
           );
-          holder.rotation.x = 0.22 * t * (idx % 2 ? 1 : -1) + idx;
-          holder.rotation.y = 0.28 * t + idx;
+          holder.rotation.x = 0.13 * t * (idx % 2 ? 1 : -1) + idx;
+          holder.rotation.y = 0.19 * t + idx;
         });
 
-        camera.position.x += (1.15 * ptr.x - camera.position.x) * 0.05;
-        camera.position.y += (-0.65 * ptr.y - camera.position.y) * 0.05;
+        camera.position.x += (1.05 * ptr.x - camera.position.x) * 0.04;
+        camera.position.y += (-0.58 * ptr.y - camera.position.y) * 0.04;
         camera.lookAt(0, 0, 0);
       },
       dispose: () => {
         waveGeo.dispose();
         waveMat.dispose();
-        disposeObject(leftSculpture);
-        disposeObject(rightSculpture);
-        disposeObject(crystalGroup);
+        glassViolet.dispose();
+        glassLavender.dispose();
+        disposeObject(polyGroup);
       },
     };
   });
@@ -960,19 +986,21 @@ export function ClosingTunnelCanvas() {
 
     const planes = Array.from({ length: 22 }, (_, i) => {
       const wide = i % 3 === 0;
-      const geo = new THREE.PlaneGeometry(wide ? 2.75 : 1.85, wide ? 2.0 : 2.35);
+      const geo = new THREE.PlaneGeometry(wide ? 2.6 : 1.75, wide ? 1.9 : 2.25);
       const mat = new THREE.MeshBasicMaterial({
         map: i % 2 === 0 ? fallbackViolet : fallbackDark,
         color: 0xffffff,
         transparent: true,
-        opacity: 0.78,
+        opacity: 0.46,
+        depthWrite: false,
       });
       const mesh = new THREE.Mesh(geo, mat);
       const angle = 2.399 * i;
-      const radius = 4.6 + (i % 4) * 1.35;
+      // Keep center tunnel wide open so cards frame the periphery behind the headline
+      const radius = 5.6 + (i % 4) * 1.45;
       mesh.position.set(
         Math.cos(angle) * radius * 1.38,
-        Math.sin(angle) * radius * 0.76,
+        Math.sin(angle) * radius * 0.78,
         -((1.38 * i) % 26)
       );
       mesh.rotation.set(0.12 * Math.sin(angle), -0.24 * Math.cos(angle), 0.06 * Math.sin(i));
@@ -980,22 +1008,32 @@ export function ClosingTunnelCanvas() {
       return mesh;
     });
 
-    // Floating 3D Clearcoat Geometric Objects drifting through the tunnel alongside the cards
-    const matViolet = makeMat(0x4026ec);
-    const matLavender = makeMat(0xc9c6ff);
+    // Translucent Glowing Wireframe + Glass 3D Shapes drifting softly in the outer tunnel
+    const matViolet = new THREE.MeshBasicMaterial({
+      color: 0x8f7dff,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.36,
+    });
+    const matLavender = new THREE.MeshBasicMaterial({
+      color: 0xc9c6ff,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.34,
+    });
     const solids = Array.from({ length: 8 }, (_, i) => {
       const geo =
         i % 3 === 0
-          ? new THREE.TorusGeometry(0.62, 0.18, 20, 48)
+          ? new THREE.TorusGeometry(0.65, 0.16, 12, 32)
           : i % 3 === 1
-            ? new THREE.OctahedronGeometry(0.68)
-            : new RoundedBoxGeometry(0.85, 0.85, 0.85, 3, 0.16);
+            ? new THREE.OctahedronGeometry(0.75)
+            : new THREE.IcosahedronGeometry(0.7);
       const mesh = new THREE.Mesh(geo, i % 2 === 0 ? matViolet : matLavender);
       const angle = 1.85 * i + 0.7;
-      const radius = 4.2 + (i % 3) * 1.4;
+      const radius = 5.4 + (i % 3) * 1.4;
       mesh.position.set(
-        Math.cos(angle) * radius * 1.3,
-        Math.sin(angle) * radius * 0.75,
+        Math.cos(angle) * radius * 1.32,
+        Math.sin(angle) * radius * 0.78,
         -((3.2 * i) % 25)
       );
       scene.add(mesh);
@@ -1026,9 +1064,9 @@ export function ClosingTunnelCanvas() {
         const dt = Math.min(t - prevT, 0.05);
         prevT = t;
         planes.forEach((p) => {
-          p.position.z += 1.35 * dt;
+          p.position.z += 1.2 * dt;
           if (p.position.z > 7) p.position.z -= 29;
-          const fade = Math.max(0, Math.min(0.86, (7 - p.position.z) / 5.5));
+          const fade = Math.max(0, Math.min(0.48, (7 - p.position.z) / 7.5));
           p.material.opacity = fade;
         });
         solids.forEach((s, idx) => {

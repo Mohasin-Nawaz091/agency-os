@@ -248,8 +248,9 @@ export default function HomePage() {
           className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-b from-transparent to-black z-[2] pointer-events-none"
           aria-hidden="true"
         />
+        <div className="ax-hero-text-shield" aria-hidden="true" />
 
-        <div className="ax-hero-copy relative z-10 max-w-[1120px] mx-auto px-5 flex flex-col items-center will-change-transform">
+        <div className="ax-hero-copy relative z-20 max-w-[1120px] mx-auto px-5 flex flex-col items-center will-change-transform">
           <p className="ax-hero-enter-1 text-xs sm:text-base font-semibold uppercase tracking-[0.14em] text-[#7a66ff] flex flex-wrap items-center justify-center gap-3">
             <span>Think.</span>
             <span>Coordinate.</span>
@@ -364,14 +365,14 @@ export default function HomePage() {
           </div>
 
           {/* Right Tall Live 3D WebGL Showreel Card (Exact AXROK .media style!) */}
-          <div className="ax-cell min-h-[476px] relative bg-[radial-gradient(circle_at_60%_40%,#2c1aa8,#08061f_62%,#000)]">
+          <div className="ax-cell min-h-[476px] relative isolate bg-[radial-gradient(circle_at_60%_40%,#2c1aa8,#08061f_62%,#000)]">
             <BentoShowreelCanvas />
-            <p className="ax-display text-3xl sm:text-[2.55rem] leading-[1.04] tracking-[-0.02em] text-white absolute top-5 left-6 pointer-events-none">
+            <p className="ax-display text-3xl sm:text-[2.55rem] leading-[1.04] tracking-[-0.02em] text-white absolute top-5 left-6 z-20 pointer-events-none">
               Start
               <br />
               Shipping
             </p>
-            <div className="absolute bottom-5 left-5 z-10">
+            <div className="absolute bottom-5 left-5 z-20">
               <RingButton href="/signup">Create Your Workspace</RingButton>
             </div>
           </div>
@@ -683,7 +684,7 @@ export default function HomePage() {
         <ClosingTunnelCanvas />
         <div className="absolute inset-0 ax-closing-vignette" aria-hidden="true" />
 
-        <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center gap-9">
+        <div className="relative z-20 max-w-4xl mx-auto flex flex-col items-center gap-9">
           <h2
             data-reveal="true"
             className="text-3xl sm:text-5xl lg:text-[3.65rem] font-medium tracking-[-0.025em] leading-[1.2] text-white"

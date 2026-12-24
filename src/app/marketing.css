@@ -476,7 +476,7 @@ button:focus-visible .ax-roll > span {
   user-select: none;
 }
 
-/* 3D Canvas Containers — Positive stacking inside isolated sections so canvases never hide behind .mkt-shell background */
+/* 3D Canvas Containers — Strictly background (z-index: 0), airy semi-transparent blend, never above text */
 .ax-3d-section {
   position: relative;
   isolation: isolate;
@@ -488,15 +488,33 @@ button:focus-visible .ax-roll > span {
 .ax-showreel {
   position: absolute;
   inset: 0;
+  z-index: 0;
   pointer-events: none;
 }
 
 .ax-hero-canvas {
-  z-index: 1;
+  opacity: 0.62;
 }
 
 .ax-closing-canvas {
-  z-index: 1;
+  opacity: 0.55;
+}
+
+.ax-showreel {
+  opacity: 0.82;
+}
+
+.ax-hero-text-shield {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 42% 36% at 50% 48%,
+    rgba(0, 0, 0, 0.56) 0%,
+    rgba(0, 0, 0, 0.18) 62%,
+    rgba(0, 0, 0, 0) 100%
+  );
 }
 
 .ax-closing-vignette {
@@ -504,12 +522,12 @@ button:focus-visible .ax-roll > span {
   pointer-events: none;
   background:
     radial-gradient(
-      ellipse 34% 30% at 50% 50%,
-      rgba(0, 0, 0, 0.78) 0%,
-      rgba(0, 0, 0, 0.25) 62%,
+      ellipse 42% 36% at 50% 50%,
+      rgba(0, 0, 0, 0.82) 0%,
+      rgba(0, 0, 0, 0.35) 64%,
       rgba(0, 0, 0, 0) 100%
     ),
-    linear-gradient(180deg, #000000 0%, transparent 16%, transparent 84%, #000000 100%);
+    linear-gradient(180deg, #000000 0%, transparent 18%, transparent 82%, #000000 100%);
 }
 
 .ax-hero-canvas canvas,
