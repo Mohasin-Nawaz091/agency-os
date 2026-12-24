@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 import { RollText } from './primitives';
+import { BrandIcon } from '@/components/ui/brand-icon';
 import { cn } from '@/lib/utils';
 
 const NAV_LINKS = [
@@ -59,9 +60,7 @@ export function MarketingNavbar() {
           className="justify-self-start inline-flex items-center gap-2.5 group"
           aria-label="AGENCY OS Home"
         >
-          <span className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#7a66ff] to-[#4026ec] text-white flex items-center justify-center font-bold text-xs tracking-tight shadow-[0_0_24px_rgba(64,38,236,0.65)]">
-            AO
-          </span>
+          <BrandIcon size="lg" surface="dark" />
           <span className="ax-display font-semibold text-base sm:text-lg tracking-[-0.03em] text-white">
             AGENCY <span className="text-[#c9c6ff]">OS</span>
           </span>

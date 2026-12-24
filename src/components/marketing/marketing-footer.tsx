@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { BrandIcon } from '@/components/ui/brand-icon';
 
 export function MarketingFooter() {
   const footerRef = useRef<HTMLElement>(null);
@@ -75,9 +76,7 @@ export function MarketingFooter() {
           {/* Brand Column */}
           <div className="space-y-4">
             <Link href="/" className="inline-flex items-center gap-2.5">
-              <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#7a66ff] to-[#4026ec] text-white flex items-center justify-center font-bold text-xs">
-                AO
-              </span>
+              <BrandIcon size="md" surface="dark" />
               <span className="ax-display font-semibold text-base text-white">
                 AGENCY <span className="text-[#c9c6ff]">OS</span>
               </span>

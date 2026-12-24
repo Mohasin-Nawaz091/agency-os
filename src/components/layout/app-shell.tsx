@@ -22,6 +22,7 @@ import {
   X,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { BrandIcon } from '@/components/ui/brand-icon';
 import type { Organization } from '@/types/database';
 
 export interface AppShellProps {
@@ -112,9 +113,7 @@ export function AppShell({
           className="flex items-center gap-2.5 min-w-0"
           title="AGENCY OS Command Center"
         >
-          <div className="w-7 h-7 rounded-md bg-ink text-white flex items-center justify-center text-xs font-semibold tracking-tight shrink-0">
-            AO
-          </div>
+          <BrandIcon size="sm" surface="light" />
           {(!collapsed || isMobileDrawer) && (
             <span className="font-semibold text-sm tracking-tight text-ink truncate">
               AGENCY OS
@@ -353,9 +352,7 @@ export function AppShell({
             >
               <Menu className="w-5 h-5" />
             </button>
-            <div className="w-6 h-6 rounded bg-ink text-white flex items-center justify-center text-[11px] font-semibold shrink-0">
-              AO
-            </div>
+            <BrandIcon size="xs" surface="light" />
             <span className="font-semibold text-sm text-ink truncate">
               {activeOrg ? activeOrg.name : 'AGENCY OS'}
             </span>

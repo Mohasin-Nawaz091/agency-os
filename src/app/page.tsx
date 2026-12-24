@@ -22,6 +22,7 @@ import {
   RoundArrow,
   SectionHead,
 } from '@/components/marketing/primitives';
+import { BrandIcon } from '@/components/ui/brand-icon';
 
 const MARQUEE_SKILLS = [
   'Company Brain Memory',
@@ -628,9 +629,7 @@ export default function HomePage() {
         >
           <div className="ax-compare-ours rounded-2xl p-6 sm:p-8">
             <div className="inline-flex items-center gap-2.5 mb-6">
-              <span className="w-8 h-8 rounded-lg bg-[#4026ec] text-white flex items-center justify-center font-bold text-xs">
-                AO
-              </span>
+              <BrandIcon size="md" surface="dark" />
               <span className="ax-display text-xl font-semibold text-white">
                 AGENCY <span className="text-[#c9c6ff]">OS</span>
               </span>

@@ -4,6 +4,7 @@ import React, { Suspense, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { AlertCircle, ArrowRight, Loader2 } from 'lucide-react';
+import { BrandIcon } from '@/components/ui/brand-icon';
 import { createSupabaseBrowserClient } from '@/lib/supabase/client';
 import { isSupabaseConfigured } from '@/lib/env';
 
@@ -57,9 +58,7 @@ function LoginForm() {
     <div className="w-full max-w-sm">
       <div className="mb-6">
         <Link href="/" className="inline-flex items-center gap-2 mb-5">
-          <div className="w-7 h-7 rounded-md bg-ink text-white flex items-center justify-center text-xs font-semibold">
-            AO
-          </div>
+          <BrandIcon size="sm" surface="light" />
           <span className="font-semibold text-sm text-ink">AGENCY OS</span>
         </Link>
         <h1 className="text-xl font-semibold tracking-tight text-ink">Sign in to your workspace</h1>
