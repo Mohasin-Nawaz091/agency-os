@@ -1,7 +1,14 @@
 # AGENCY OS — Project Map
 
 ## Routes (`src/app/`)
-- `/` — Minimalist landing overview & Command Center entry (`src/app/page.tsx`)
+### Public Marketing Site (AXROK-inspired obsidian + electric violet + lavender-paper aesthetic)
+- `/` — Flagship Home page: blueprint hero, live DAG bento grid, capability marquee, 6-step workflow rail, `#f3f2ff` AI workforce mosaic, chatbot comparison box, workflow templates & FAQs (`src/app/page.tsx`)
+- `/how-it-works` — 6-stage orchestration pipeline, prompt-to-deliverables walkthrough & token-efficiency architecture (`src/app/how-it-works/page.tsx`)
+- `/about` — Vision, operating principles, 4 specialist AI roles & 6 Supabase infrastructure pillars (`src/app/about/page.tsx`)
+- `/pricing` — Monthly/Annual toggle, 3 plans (Solo Founder, Agency Studio, Scale), capability comparison matrix & pricing FAQs (`src/app/pricing/page.tsx`)
+- `/contact` — Segmented inquiry & demo request form backed by `POST /api/contact` (`src/app/contact/page.tsx`, `src/app/api/contact/route.ts`)
+
+### Authenticated Workspace & Auth (`src/app/`)
 - `/login` & `/signup` — Supabase Auth sign-in & workspace registration (`src/app/login/page.tsx`, `src/app/signup/page.tsx`)
 - `/auth/callback` — PKCE session callback (`src/app/auth/callback/route.ts`)
 - `/app` — Founder Command Center (`src/app/app/page.tsx`, `src/components/dashboard/command-center-client.tsx`)
