@@ -1,0 +1,464 @@
+/* ==========================================================================
+   AGENCY OS — Public Marketing Design System (Inspired by school.axrok.com)
+   Scoped strictly to .mkt-shell so /app/* light workspace remains untouched.
+   ========================================================================== */
+
+.mkt-shell {
+  --ax-black: #000000;
+  --ax-ink: #13141a;
+  --ax-violet: #4026ec;
+  --ax-violet-hi: #7a66ff;
+  --ax-lavender: #c9c6ff;
+  --ax-white: #ffffff;
+  --ax-paper: #f3f2ff;
+  --ax-line: rgba(201, 198, 255, 0.16);
+  --ax-line-strong: rgba(201, 198, 255, 0.32);
+  --ax-muted: rgba(255, 255, 255, 0.68);
+  --ax-radius: 12px;
+  --ax-pad: clamp(20px, 5vw, 72px);
+  --ax-font-body: 'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
+  --ax-font-display: 'Space Grotesk', 'Manrope', system-ui, sans-serif;
+
+  background-color: var(--ax-black);
+  color: var(--ax-white);
+  font-family: var(--ax-font-body);
+  min-height: 100vh;
+  overflow-x: clip;
+  position: relative;
+}
+
+.mkt-shell h1,
+.mkt-shell h2,
+.mkt-shell h3,
+.mkt-shell .ax-display {
+  font-family: var(--ax-font-display);
+}
+
+/* 3D Vertical Rolling Hover Text (.ax-roll) */
+.ax-roll {
+  height: 1.5em;
+  line-height: 1.5;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.ax-roll > span {
+  white-space: nowrap;
+  transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+  display: block;
+}
+
+a:hover .ax-roll > span,
+a:focus-visible .ax-roll > span,
+button:hover .ax-roll > span,
+button:focus-visible .ax-roll > span {
+  transform: translateY(-100%);
+}
+
+/* Signature 4-Corner Selection Box (.ax-boxed) */
+.ax-boxed {
+  border: 1px solid var(--ax-violet-hi);
+  background: rgba(64, 38, 236, 0.28);
+  padding: 0 0.26em;
+  display: inline-block;
+  position: relative;
+  line-height: 1.12;
+}
+
+.ax-boxed .ax-c {
+  background: var(--ax-white);
+  width: 6px;
+  height: 6px;
+  position: absolute;
+  pointer-events: none;
+}
+
+.ax-boxed .ax-c:nth-of-type(1) {
+  top: -3px;
+  left: -3px;
+}
+.ax-boxed .ax-c:nth-of-type(2) {
+  top: -3px;
+  right: -3px;
+}
+.ax-boxed .ax-c:nth-of-type(3) {
+  bottom: -3px;
+  left: -3px;
+}
+.ax-boxed .ax-c:nth-of-type(4) {
+  bottom: -3px;
+  right: -3px;
+}
+
+/* Signature 4-Corner Section Eyebrow Tag (.ax-tag) */
+.ax-tag {
+  color: var(--ax-lavender);
+  font-family: var(--ax-font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(64, 38, 236, 0.18);
+  border: 1px solid rgba(64, 38, 236, 0.58);
+  padding: 3px 14px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ax-tag .ax-c {
+  background: var(--ax-white);
+  width: 3.5px;
+  height: 3.5px;
+  position: absolute;
+  pointer-events: none;
+}
+
+.ax-tag .ax-c:nth-of-type(1) {
+  top: -2px;
+  left: -2px;
+}
+.ax-tag .ax-c:nth-of-type(2) {
+  top: -2px;
+  right: -2px;
+}
+.ax-tag .ax-c:nth-of-type(3) {
+  bottom: -2px;
+  left: -2px;
+}
+.ax-tag .ax-c:nth-of-type(4) {
+  bottom: -2px;
+  right: -2px;
+}
+
+.ax-tag-light {
+  color: var(--ax-violet);
+  background: rgba(64, 38, 236, 0.08);
+  border-color: rgba(64, 38, 236, 0.36);
+}
+
+.ax-tag-light .ax-c {
+  background: var(--ax-violet);
+}
+
+/* Ringed Electric Violet Primary Button (.ax-btn-ring + .ax-btn) */
+.ax-btn-ring {
+  border-radius: var(--ax-radius);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.04));
+  padding: 1px;
+  display: inline-block;
+}
+
+.ax-btn {
+  border-radius: calc(var(--ax-radius) - 1px);
+  background: linear-gradient(97deg, var(--ax-violet) 8%, #0c0538 190%);
+  color: var(--ax-white);
+  padding: 12px 28px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  transition: box-shadow 0.35s ease, filter 0.35s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ax-btn:hover {
+  filter: brightness(1.13);
+  box-shadow: 0 10px 42px -6px rgba(64, 38, 236, 0.85);
+}
+
+.ax-btn-ghost {
+  border-radius: var(--ax-radius);
+  border: 1px solid var(--ax-line-strong);
+  background: rgba(13, 12, 22, 0.72);
+  color: var(--ax-white);
+  padding: 12px 24px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  transition: border-color 0.25s ease, background 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ax-btn-ghost:hover {
+  border-color: var(--ax-violet-hi);
+  background: rgba(64, 38, 236, 0.18);
+}
+
+/* Floating Pill Navigation (.ax-nav-pill & .ax-nav-call) */
+.ax-nav-pill {
+  background: linear-gradient(
+    270deg,
+    rgba(255, 255, 255, 0.3),
+    rgba(255, 255, 255, 0.04) 50%,
+    rgba(255, 255, 255, 0.3)
+  );
+  border-radius: 10px;
+  padding: 1px;
+}
+
+.ax-nav-pill-inner {
+  background: #0c0c0e;
+  border-radius: 9px;
+  gap: 4px;
+  padding: 5px 7px;
+  display: flex;
+  align-items: center;
+}
+
+.ax-nav-call {
+  border: 1px solid var(--ax-violet-hi);
+  background: rgba(64, 38, 236, 0.36);
+  border-radius: 999px;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 18px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+  display: inline-flex;
+}
+
+.ax-nav-call:hover {
+  background: var(--ax-violet);
+  box-shadow: 0 0 30px rgba(64, 38, 236, 0.75);
+}
+
+/* Architectural Hero Aura & Blueprint CAD Lines (.ax-hero-aura + .ax-hero-lines) */
+.ax-hero-aura {
+  background: radial-gradient(
+    48% 54% at 50% 44%,
+    rgba(64, 38, 236, 0.52),
+    rgba(64, 38, 236, 0.13) 56%,
+    rgba(0, 0, 0, 0) 76%
+  );
+}
+
+.ax-inner-aura {
+  background: radial-gradient(
+    52% 72% at 50% 38%,
+    rgba(64, 38, 236, 0.46),
+    rgba(0, 0, 0, 0) 72%
+  );
+}
+
+.ax-hero-lines {
+  pointer-events: none;
+  background:
+    linear-gradient(var(--ax-line), var(--ax-line)) 0 40% / 13% 1px no-repeat,
+    linear-gradient(var(--ax-line), var(--ax-line)) 100% 40% / 13% 1px no-repeat,
+    linear-gradient(var(--ax-line), var(--ax-line)) 13% 100% / 1px 60% no-repeat,
+    linear-gradient(var(--ax-line), var(--ax-line)) 87% 100% / 1px 60% no-repeat,
+    linear-gradient(
+        33deg,
+        transparent calc(50% - 0.5px),
+        var(--ax-line) 50%,
+        transparent calc(50% + 0.5px)
+      )
+      0 0 / 13% 40% no-repeat,
+    linear-gradient(
+        -33deg,
+        transparent calc(50% - 0.5px),
+        var(--ax-line) 50%,
+        transparent calc(50% + 0.5px)
+      )
+      100% 0 / 13% 40% no-repeat;
+}
+
+.ax-hero-dots {
+  pointer-events: none;
+  background: radial-gradient(rgba(201, 198, 255, 0.3) 1px, transparent 1.6px) 0 0 / 14px 14px;
+  -webkit-mask: radial-gradient(closest-side, #000, transparent);
+  mask: radial-gradient(closest-side, #000, transparent);
+}
+
+/* Bento Container & Obsidian Cells */
+.ax-bento {
+  border: 1px solid var(--ax-line);
+  border-radius: 16px;
+  background: linear-gradient(160deg, #141321, #07070b 62%);
+  box-shadow: 0 40px 90px -30px rgba(64, 38, 236, 0.45);
+}
+
+.ax-cell {
+  border: 1px solid var(--ax-line);
+  border-radius: var(--ax-radius);
+  background: linear-gradient(170deg, #0e0d18, #030306);
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.ax-cell:hover {
+  border-color: rgba(122, 102, 255, 0.52);
+}
+
+.ax-stat-num {
+  background: linear-gradient(180deg, var(--ax-lavender) 18%, var(--ax-violet) 115%);
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Round Diagonal Arrow Badge (.ax-round-arrow) */
+.ax-round-arrow {
+  width: 44px;
+  height: 44px;
+  color: var(--ax-white);
+  background: #050508;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.4, 1), background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.ax-round-arrow svg {
+  transition: transform 0.35s ease;
+}
+
+.group:hover .ax-round-arrow {
+  background: var(--ax-violet);
+  border-color: var(--ax-violet-hi);
+  transform: scale(1.07);
+}
+
+.group:hover .ax-round-arrow svg {
+  transform: rotate(45deg);
+}
+
+/* Poster Gradients & Blueprint Grid Stat Tile */
+.ax-poster-violet {
+  background: radial-gradient(circle at 50% 28%, #4a34d8, #0f0a3c 68%, #06041a);
+}
+
+.ax-poster-dark {
+  background: radial-gradient(circle at 50% 28%, #23197a, #070514 72%, #020205);
+}
+
+.ax-poster-light {
+  background: radial-gradient(circle at 50% 25%, #ffffff, #cbc7ff 78%, #9f95ff);
+  color: var(--ax-ink);
+}
+
+.ax-stat-grid-tile {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px) 0 0 / 100% 44px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.14) 1px, transparent 1px) 0 0 / 44px 100%,
+    linear-gradient(135deg, var(--ax-violet-hi), var(--ax-violet) 72%);
+}
+
+/* Contrast Lavender-Paper Island (.ax-paper-island) */
+.ax-paper-island {
+  background: var(--ax-paper);
+  color: var(--ax-ink);
+  border-radius: 36px;
+}
+
+@media (max-width: 767px) {
+  .ax-paper-island {
+    border-radius: 24px;
+  }
+}
+
+/* Glowing Side-by-Side Comparison Box (.ax-compare-ours) */
+.ax-compare-ours {
+  border: 2px solid var(--ax-violet);
+  background:
+    radial-gradient(circle at 20% 0%, rgba(64, 38, 236, 0.26), transparent 60%),
+    #03020a;
+  box-shadow:
+    0 0 44px -8px rgba(64, 38, 236, 0.72),
+    inset 0 -26px 46px -30px rgba(122, 102, 255, 0.75);
+}
+
+/* Infinite Smooth Marquee */
+@keyframes ax-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ax-marquee {
+  overflow: hidden;
+  position: relative;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 12% 88%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 12% 88%, transparent);
+}
+
+.ax-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ax-marquee-scroll 34s linear infinite;
+}
+
+.ax-marquee:hover .ax-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Contact / Waitlist Dark Glass Form & Segmented Controls */
+.ax-form-card {
+  border: 1px solid var(--ax-line);
+  background: rgba(13, 12, 20, 0.88);
+  border-radius: 18px;
+  box-shadow: 0 30px 80px -40px rgba(64, 38, 236, 0.8);
+}
+
+.ax-input {
+  width: 100%;
+  color: var(--ax-white);
+  background: #141320;
+  border: 1px solid rgba(201, 198, 255, 0.22);
+  border-radius: 9px;
+  padding: 10px 13px;
+  font-size: 0.9rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ax-input:focus {
+  border-color: var(--ax-violet-hi);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(64, 38, 236, 0.38);
+}
+
+.ax-input::placeholder {
+  color: #8b8aa3;
+}
+
+/* Giant Footer Gradient Wordmark */
+.ax-footer-wordmark {
+  font-family: var(--ax-font-display);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.86;
+  background: radial-gradient(
+    circle at 32% 45%,
+    #ffffff 0%,
+    var(--ax-lavender) 28%,
+    var(--ax-violet-hi) 58%,
+    rgba(64, 38, 236, 0.22) 100%
+  );
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ax-marquee-track {
+    animation: none;
+  }
+  .ax-roll > span {
+    transition: none;
+  }
+}
